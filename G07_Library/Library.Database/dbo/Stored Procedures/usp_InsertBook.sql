@@ -1,11 +1,11 @@
 ﻿create procedure usp_InsertBook
 	@Title nvarchar(225),
 	@Annotation nvarchar(max),
-	@PublisherID int,
+	@PublisherID int = null,
 	@ISBN varchar(13),
 	@PublishedYear int,
 	@Condition tinyint,
-	@Comment nvarchar(500),
+	@Comment nvarchar(500) = null,
 	@BookID int output
 as
 begin 
