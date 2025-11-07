@@ -6,7 +6,8 @@ begin
 
 	select *
 	from vw_AuthorDetails
-	where Name like '%' + @SearchTerm + '%'
+	where FirstName like '%' + @SearchTerm + '%'
+	   or LastName like '%' + @SearchTerm + '%'
 	   or Gender like '%' + @SearchTerm + '%'
 	   or Biography like '%' + @SearchTerm + '%'
 	   or Comment like '%' + @SearchTerm + '%'
@@ -14,7 +15,7 @@ begin
 	   or City like '%' + @SearchTerm + '%'
 	   or Country like '%' + @SearchTerm + '%'
 	   or BirthDate like '%' + @SearchTerm + '%'
-	order by Name;
+	order by FirstName, LastName;
 
 	return 0;
 end

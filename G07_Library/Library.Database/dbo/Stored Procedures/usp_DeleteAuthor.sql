@@ -7,7 +7,7 @@ begin
 	update Authors
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where AuthorID = @AuthorID
+	where AuthorID = @AuthorID and IsActive = 1;
 
 	return 0;
 end

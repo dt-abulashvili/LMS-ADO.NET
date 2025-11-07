@@ -149,4 +149,7 @@
     <Build Include="dbo\Functions\fn_CalculateEndDate.sql" />
     <Build Include="dbo\Functions\fn_IsSubscriptionOwnedByCustomer.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="DEV.Database.publish.xml" />
+  </ItemGroup>
 </Project>

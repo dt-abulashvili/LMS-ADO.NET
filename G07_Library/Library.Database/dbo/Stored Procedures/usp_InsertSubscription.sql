@@ -8,7 +8,7 @@ as
 begin
 	set nocount on;
 
-	declare @EndDate date = fn_CalculateEndDate(@StartDate, @DurationType);
+	declare @EndDate date = dbo.fn_CalculateEndDate(@StartDate, @DurationType);
 
 	if @EndDate is null
     begin
