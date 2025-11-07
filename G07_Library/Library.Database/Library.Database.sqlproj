@@ -60,6 +60,7 @@
     <Folder Include="dbo\Tables\" />
     <Folder Include="dbo\Stored Procedures\" />
     <Folder Include="dbo\Views\" />
+    <Folder Include="dbo\Functions\" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="dbo\Tables\Countries.sql" />
@@ -145,5 +146,7 @@
     <Build Include="dbo\Stored Procedures\usp_DeleteBorrowingDetail.sql" />
     <Build Include="dbo\Stored Procedures\usp_GetBorrowingDetail.sql" />
     <Build Include="dbo\Stored Procedures\usp_SearchBorrowingDetail.sql" />
+    <Build Include="dbo\Functions\fn_CalculateEndDate.sql" />
+    <Build Include="dbo\Functions\fn_IsSubscriptionOwnedByCustomer.sql" />
   </ItemGroup>
 </Project>

@@ -9,6 +9,15 @@ as
 begin
 	set nocount on;
 
+	if @SubscriptionID is not null
+	begin
+		if fn_IsSubscriptionOwnedByCustomer(@SubscriptionID, @CustomerID) = 0
+		begin
+			raiserror('The subscription does not belong to the specified customer.', 16, 1);
+			return -1;
+		end
+	end
+
 	update Borrowings
 	set CustomerID = @CustomerID,
 		SubscriptionID = @SubscriptionID,
