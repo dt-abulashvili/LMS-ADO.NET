@@ -11,6 +11,7 @@
 	IsActive bit not null default (1),
 	CreateDate datetime not null default (GETDATE()),
 	UpdateDate datetime,
+	RowHash varbinary(64),
 	foreign key (NationalityID) references Nationalities(NationalityID),
 	foreign key (CityID) references Cities(CityID)
 )

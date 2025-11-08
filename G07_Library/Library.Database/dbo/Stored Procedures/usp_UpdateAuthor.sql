@@ -12,17 +12,30 @@ as
 begin
 	set nocount on;
 
-	update Authors
-	set FirstName = @FirstName,
-		LastName = @LastName,
-		Gender = @Gender,
-		BirthDate = @BirthDate,
-		NationalityID = @NationalityID,
-		CityID = @CityID,
-		Biography = @Biography,
-		Comment = @Comment,
-		UpdateDate = GETDATE()
-	where AuthorID = @AuthorID
+	declare @NewHash varbinary(64);
+    declare @OldHash varbinary(64);
+
+    select @OldHash = RowHash from Authors where AuthorID = @AuthorID;
+
+    set @NewHash = HASHBYTES('SHA2_256',
+        CONCAT_WS('|', @FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment)
+    );
+
+    if @NewHash <> @OldHash
+    begin
+        update Authors
+        set FirstName = @FirstName,
+            LastName = @LastName,
+            Gender = @Gender,
+            BirthDate = @BirthDate,
+            NationalityID = @NationalityID,
+            CityID = @CityID,
+            Biography = @Biography,
+            Comment = @Comment,
+            UpdateDate = GETDATE(),
+            RowHash = @NewHash
+        where AuthorID = @AuthorID;
+    end
 
 	return 0;
 end
