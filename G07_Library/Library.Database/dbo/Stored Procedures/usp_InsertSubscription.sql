@@ -12,7 +12,7 @@ begin
 
 	if @EndDate is null
     begin
-        raiserror('Invalid DurationType. Must be between 1 and 4.', 16, 1);
+        RAISERROR('Invalid DurationType. Must be between 1 and 4.', 16, 1);
         return -1;
     end
 

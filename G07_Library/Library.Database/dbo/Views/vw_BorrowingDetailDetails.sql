@@ -3,7 +3,7 @@ as
 select bd.BookID, b.Title as BookTitle,
 	   bd.BorrowingID, 
 	   cu.FirstName, cu.LastName,
-	   bd.Quantity, bd.UnitPrice, bd.IsIncludedInSubscription
+	   bd.Quantity, bd.UnitPrice
 from BorrowingsDetails bd
 	inner join Books b on bd.BookID = b.BookID
 	inner join Borrowings br on bd.BorrowingID = br.BorrowingID

@@ -13,7 +13,7 @@ begin
 	begin
 		if dbo.fn_IsSubscriptionOwnedByCustomer(@SubscriptionID, @CustomerID) = 0
 		begin
-			raiserror('The subscription does not belong to the specified customer.', 16, 1);
+			RAISERROR('The subscription does not belong to the specified customer.', 16, 1);
 			return -1;
 		end
 	end
