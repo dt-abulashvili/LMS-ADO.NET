@@ -7,7 +7,7 @@ begin
 	update Books
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where BookID = @BookID;
+	where BookID = @BookID and IsActive = 1;
 
 	return 0;
 end

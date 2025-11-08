@@ -7,7 +7,7 @@ begin
 	update Borrowings
 	set IsCancelled = 1,
 		UpdateDate = GETDATE()
-	where BorrowingID = @BorrowingID
+	where BorrowingID = @BorrowingID and IsCancelled = 0;
 
 	return 0;
 end

@@ -7,7 +7,7 @@ begin
 	update Countries
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where CountryID = @CountryID
+	where CountryID = @CountryID and IsActive = 1;
 
 	return 0;
 end

@@ -7,7 +7,7 @@ begin
 	update Subscriptions
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where SubscriptionID = @SubscriptionID
+	where SubscriptionID = @SubscriptionID and IsActive = 1;
 
 	return 0;
 end

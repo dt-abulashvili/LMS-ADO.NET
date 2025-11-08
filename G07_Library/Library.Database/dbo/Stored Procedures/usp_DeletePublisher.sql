@@ -7,7 +7,7 @@ begin
 	update Publishers
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where PublisherID = @PublisherID
+	where PublisherID = @PublisherID and IsActive = 1;
 
 	return 0;
 end

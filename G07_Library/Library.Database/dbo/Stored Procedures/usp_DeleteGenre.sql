@@ -7,7 +7,7 @@ begin
 	update Genres
 	set IsActive = 0,
 		UpdateDate = GETDATE()
-	where GenreID = @GenreID
+	where GenreID = @GenreID and IsActive = 1;
 
 	return 0;
 end

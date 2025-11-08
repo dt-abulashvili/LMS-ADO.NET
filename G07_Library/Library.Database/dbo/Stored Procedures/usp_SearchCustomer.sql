@@ -6,7 +6,8 @@ begin
 
 	select *
 	from vw_CustomerDetails
-	where Name like '%' + @SearchTerm + '%'
+	where FirstName like '%' + @SearchTerm + '%'
+	   or LastName like '%' + @SearchTerm + '%'
 	   or Email like '%' + @SearchTerm + '%'
 	   or Phone like '%' + @SearchTerm + '%'
 	   or PIN like '%' + @SearchTerm + '%'
@@ -17,7 +18,7 @@ begin
 	   or Country like '%' + @SearchTerm + '%'
 	   or RegistrationDate like '%' + @SearchTerm + '%'
 	   or DurationType like '%' + @SearchTerm + '%'
-	order by Name;
+	order by FirstName, LastName;
 
 	return 0;
 end
