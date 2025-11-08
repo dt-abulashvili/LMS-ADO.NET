@@ -11,9 +11,9 @@ begin
 
 	if @SubscriptionID is not null
 	begin
-		if dbo.fn_IsSubscriptionOwnedByCustomer(@SubscriptionID, @CustomerID) = 0
+		if dbo.fn_IsSubscriptionValidForBorrowing(@SubscriptionID, @CustomerID, @BorrowDate) = 0
 		begin
-			RAISERROR('The subscription does not belong to the specified customer.', 16, 1);
+			RAISERROR('Invalid subscription for this borrowing.', 16, 1);
 			return -1;
 		end
 	end

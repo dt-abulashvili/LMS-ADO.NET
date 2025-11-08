@@ -147,8 +147,8 @@
     <Build Include="dbo\Stored Procedures\usp_GetBorrowingDetail.sql" />
     <Build Include="dbo\Stored Procedures\usp_SearchBorrowingDetail.sql" />
     <Build Include="dbo\Functions\fn_CalculateEndDate.sql" />
-    <Build Include="dbo\Functions\fn_IsSubscriptionOwnedByCustomer.sql" />
     <Build Include="dbo\Functions\fn_IsUnitPriceValudForBorrowing.sql" />
+    <Build Include="dbo\Functions\fn_IsSubscriptionValidForBorrowing.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="DEV.Database.publish.xml" />
