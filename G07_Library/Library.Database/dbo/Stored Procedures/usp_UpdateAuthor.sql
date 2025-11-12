@@ -14,12 +14,22 @@ begin
 
 	declare @NewHash varbinary(64);
     declare @OldHash varbinary(64);
+    declare @ConcatString nvarchar(max);
 
-    select @OldHash = RowHash from Authors where AuthorID = @AuthorID;
+    select @ConcatString =
+        ISNULL(FirstName, '') + '|' + ISNULL(LastName, '') + '|' + ISNULL(Gender, '') + '|' +
+        ISNULL(CONVERT(varchar, BirthDate, 23), '') + '|' +
+        ISNULL(CAST(NationalityID as varchar), '') + '|' +
+        ISNULL(CAST(CityID as varchar), '') + '|' +
+        ISNULL(Biography, '') + '|' + ISNULL(Comment, '')
+    from Authors
+    where AuthorID = @AuthorID;
 
+    set @OldHash = HASHBYTES('SHA2_256', @ConcatString);
     set @NewHash = HASHBYTES('SHA2_256',
         CONCAT_WS('|', @FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment)
     );
+
 
     if @NewHash <> @OldHash
     begin

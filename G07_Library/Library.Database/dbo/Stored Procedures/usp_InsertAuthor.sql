@@ -12,14 +12,8 @@ as
 begin
 	set nocount on;
 
-	declare @Hash varbinary(64);
-
-    set @Hash = HASHBYTES('SHA2_256',
-        CONCAT_WS('|', @FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment)
-    );
-
-	insert into Authors (FirstName, LastName, Gender, BirthDate, NationalityID, CityID, Biography, Comment, RowHash)
-	values (@FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment, @Hash)
+	insert into Authors (FirstName, LastName, Gender, BirthDate, NationalityID, CityID, Biography, Comment)
+	values (@FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment)
 
 	set @AuthorID = SCOPE_IDENTITY();
 	
