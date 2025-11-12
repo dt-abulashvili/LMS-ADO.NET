@@ -151,6 +151,6 @@
     <Build Include="dbo\Functions\fn_IsSubscriptionValidForBorrowing.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="DEV.Database.publish.xml" />
+    <None Include="Library.Database.publish.xml" />
   </ItemGroup>
 </Project>
