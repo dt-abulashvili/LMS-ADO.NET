@@ -112,15 +112,11 @@
     <Build Include="dbo\Stored Procedures\usp_DeleteAuthor.sql" />
     <Build Include="dbo\Stored Procedures\usp_GetAuthor.sql" />
     <Build Include="dbo\Stored Procedures\usp_SearchAuthor.sql" />
-    <Build Include="dbo\Stored Procedures\usp_InsertAuthorBook.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DeleteAuthorBook.sql" />
     <Build Include="dbo\Stored Procedures\usp_InsertGenre.sql" />
     <Build Include="dbo\Stored Procedures\usp_UpdateGenre.sql" />
     <Build Include="dbo\Stored Procedures\usp_DeleteGenre.sql" />
     <Build Include="dbo\Stored Procedures\usp_GetGenre.sql" />
     <Build Include="dbo\Stored Procedures\usp_SearchGenre.sql" />
-    <Build Include="dbo\Stored Procedures\usp_InsertGenreBook.sql" />
-    <Build Include="dbo\Stored Procedures\usp_DeleteGenreBook.sql" />
     <Build Include="dbo\Stored Procedures\usp_InsertPublisher.sql" />
     <Build Include="dbo\Stored Procedures\usp_UpdatePublisher.sql" />
     <Build Include="dbo\Stored Procedures\usp_DeletePublisher.sql" />
@@ -149,6 +145,10 @@
     <Build Include="dbo\Functions\fn_CalculateEndDate.sql" />
     <Build Include="dbo\Functions\fn_IsUnitPriceValudForBorrowing.sql" />
     <Build Include="dbo\Functions\fn_IsSubscriptionValidForBorrowing.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AssignAuthor.sql" />
+    <Build Include="dbo\Stored Procedures\usp_UnassignAuthor.sql" />
+    <Build Include="dbo\Stored Procedures\usp_AssignGenre.sql" />
+    <Build Include="dbo\Stored Procedures\usp_UnassignGenre.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library.Database.publish.xml" />
