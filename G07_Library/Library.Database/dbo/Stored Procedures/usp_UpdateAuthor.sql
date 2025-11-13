@@ -42,8 +42,7 @@ begin
             CityID = @CityID,
             Biography = @Biography,
             Comment = @Comment,
-            UpdateDate = GETDATE(),
-            RowHash = @NewHash
+            UpdateDate = GETDATE()
         where AuthorID = @AuthorID;
     end
 

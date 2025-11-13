@@ -4,78 +4,74 @@ using System.Data;
 
 namespace Library.Repositories
 {
-    public sealed class CountryRepository 
+    public sealed class CountryRepository : BaseRepository<CountryDto>
     {
-        private readonly string _connectionString;
-
-        public CountryRepository(string connectionString)
-        {
-            ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
-            _connectionString = connectionString;
-        }
+        public CountryRepository(string connectionString) : base(connectionString) { }
 
         public CountryDto? GetById(int id)
         {
-            SqlConnection connection = new(_connectionString);
-            SqlCommand command = connection.CreateCommand();
-            command.CommandText = "usp_GetCountry";
-            command.CommandType = CommandType.StoredProcedure;
-
-            connection.Open();
-            using SqlDataReader reader = command.ExecuteReader();
-            if (reader.Read())
-            {
-                CountryDto dto = new()
-                {
-                    CountryID = reader.GetInt32("CountryID"),
-                    Name = reader.GetString("Name"),
-                    Description = reader.IsDBNull("Description") ? null : reader.GetString("Description"),
-                    IsActive = reader.GetBoolean("IsActive"),
-                    CreateDate = reader.GetDateTime("CreateDate"),
-                    UpdateDate = reader.IsDBNull("UpdateDate") ? null : reader.GetDateTime("UpdateDate")
-                };
-                return dto;
-            }
-
-            return null;
+            return ExecuteReaderSingle(
+                "usp_GetCountry",
+                CreateCountryDtoFromReader,
+                new SqlParameter("@CountryID", id)
+            );
         }
 
         public IEnumerable<CountryDto> Search(string text)
         {
-            throw new NotImplementedException();
+            return ExecuteReader(
+                "usp_SearchCountries",
+                CreateCountryDtoFromReader,
+                new SqlParameter("@SearchText", text ?? (object)DBNull.Value)
+            );
         }
 
         public int Insert(CountryDto dto)
         {
-            SqlConnection connection = new(_connectionString);
-            SqlCommand command = connection.CreateCommand();
-            command.CommandText = "usp_InsertCountry";
-            command.CommandType = CommandType.StoredProcedure;
-            command.Parameters.AddWithValue("@Name", dto.Name);
-            command.Parameters.AddWithValue("@Description", dto.Description ?? (object)DBNull.Value);
-            command.Parameters.AddWithValue("@IsActive", dto.IsActive);
-            SqlParameter outputIdParam = new()
+            var outputIdParameter = new SqlParameter("@NewCountryID", SqlDbType.Int)
             {
-                ParameterName = "@NewCountryID",
-                SqlDbType = SqlDbType.Int,
                 Direction = ParameterDirection.Output
             };
-            command.Parameters.Add(outputIdParam);
-            connection.Open();
-            command.ExecuteNonQuery();
-            int newId = (int)outputIdParam.Value;
 
-            return newId;
+            ExecuteNonQuery(
+                "usp_InsertCountry",
+                new SqlParameter("@Name", dto.Name),
+                new SqlParameter("@Description", dto.Description ?? (object)DBNull.Value),
+                outputIdParameter
+            );
+
+            return (int)outputIdParameter.Value;
         }
 
         public void Update(CountryDto dto)
         {
-            throw new NotImplementedException();
+            ExecuteNonQuery(
+                "usp_UpdateCountry",
+                new SqlParameter("@CountryID", dto.CountryID),
+                new SqlParameter("@Name", dto.Name),
+                new SqlParameter("@Description", dto.Description ?? (object)DBNull.Value)
+            );
         }
 
         public void Delete(int id)
         {
-            throw new NotImplementedException();
+            ExecuteNonQuery(
+                "usp_DeleteCountry",
+                new SqlParameter("@CountryID", id)
+            );
+        }
+
+        private static CountryDto CreateCountryDtoFromReader(SqlDataReader reader)
+        {
+            return new()
+            {
+                CountryID = reader.GetInt32("CountryID"),
+                Name = reader.GetString("Name"),
+                Description = reader.IsDBNull("Description") ? null : reader.GetString("Description"),
+                IsActive = reader.GetBoolean("IsActive"),
+                CreateDate = reader.GetDateTime("CreateDate"),
+                UpdateDate = reader.IsDBNull("UpdateDate") ? null : reader.GetDateTime("UpdateDate")
+            };
         }
     }
 }
