@@ -1,12 +1,12 @@
 ﻿create procedure usp_GetCity
-	@CityID int
+	@ID int
 as
 begin
 	set nocount on;
 
 	select *
 	from vw_CityDetails
-	where CityID = @CityID;
+	where CityID = @ID;
 
 	return 0;
 end

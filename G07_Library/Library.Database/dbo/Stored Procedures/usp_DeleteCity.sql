@@ -1,5 +1,5 @@
 ﻿create procedure usp_DeleteCity
-	@CityID int
+	@ID int
 as
 begin
 	set nocount on;
