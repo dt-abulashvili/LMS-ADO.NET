@@ -14,4 +14,8 @@
     <ProjectReference Include="..\Library.DTO\Library.DTO.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Shared\" />
+  </ItemGroup>
+
 </Project>

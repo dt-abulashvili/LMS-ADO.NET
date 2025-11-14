@@ -1,9 +1,10 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using Library.DTO.Shared;
+using Microsoft.Data.SqlClient;
 using System.Data;
 
 namespace Library.Repositories;
 
-public abstract class BaseRepository<T>
+public abstract class BaseRepository<T> where T : class, new()
 {
     protected readonly string _connectionString;
 
@@ -13,56 +14,36 @@ public abstract class BaseRepository<T>
         _connectionString = connectionString;
     }
 
-    protected SqlConnection CreateConnection() => new(_connectionString);
+    private string EntityName => typeof(T).Name.Replace("Dto", string.Empty);
 
-    protected SqlCommand CreateCommand(SqlConnection connection, string procedureName, params SqlParameter[]? parameters)
+    public T? GetById(object id)
     {
-        var command = connection.CreateCommand();
-        command.CommandText = procedureName;
+        SqlConnection connection = new(_connectionString);
+        SqlCommand command = connection.CreateCommand();
+        command.CommandText = $"usp_Get{EntityName}";
         command.CommandType = CommandType.StoredProcedure;
-
-        if (parameters != null)
-        {
-            command.Parameters.AddRange(parameters);
-        }
-
-        return command;
-    }
-
-    protected T? ExecuteReaderSingle(string procedureName, Func<SqlDataReader, T> mapFunction, params SqlParameter[]? parameters)
-    {
-        using SqlConnection connection = CreateConnection();
-        using SqlCommand command = CreateCommand(connection, procedureName, parameters);
+        command.Parameters.AddWithValue($"@{EntityName}ID", id);
+       
         connection.Open();
-
         using SqlDataReader reader = command.ExecuteReader();
-
+        
         if (reader.Read())
         {
-            return mapFunction(reader);
+            T entity = new T();
+            var properties = typeof(T).GetProperties();
+            foreach (var property in properties)
+            {
+                var columnName = property.Name;
+                if (!reader.IsDBNull(reader.GetOrdinal(columnName)))
+                {
+                    var value = reader.GetValue(reader.GetOrdinal(columnName));
+                    property.SetValue(entity, Convert.ChangeType(value, property.PropertyType));
+                }
+            }
+            return entity;
         }
-        return default;
+
+        return null;
     }
 
-    protected IEnumerable<T> ExecuteReader(string procedureName, Func<SqlDataReader, T> mapFunction, params SqlParameter[]? parameters)
-    {
-        using SqlConnection connection = CreateConnection();
-        using SqlCommand command = CreateCommand(connection, procedureName, parameters);
-        connection.Open();
-
-        using SqlDataReader reader = command.ExecuteReader();
-
-        while (reader.Read())
-        {
-            yield return mapFunction(reader);
-        }
-    }
-
-    protected int ExecuteNonQuery(string procedureName, params SqlParameter[]? parameters)
-    {
-        using SqlConnection connection = CreateConnection();
-        using SqlCommand command = CreateCommand(connection, procedureName, parameters);
-        connection.Open();
-        return command.ExecuteNonQuery();
-    }
 }
