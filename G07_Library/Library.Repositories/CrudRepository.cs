@@ -16,7 +16,7 @@ public abstract class CrudRepository<TDto> : BaseRepository<TDto>
 
     protected abstract TDto MapFromReader(SqlDataReader reader);
     protected abstract SqlParameter[] GetInsertParameters(TDto dto);
-    protected abstract SqlParameter[] GetUpdateParameters(TDto dto);
+    protected abstract SqlParameter[]? GetUpdateParameters(TDto dto);
 
     public virtual TDto? GetById(int id)
     {

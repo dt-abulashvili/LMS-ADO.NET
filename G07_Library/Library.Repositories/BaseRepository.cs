@@ -3,7 +3,7 @@ using System.Data;
 
 namespace Library.Repositories;
 
-public abstract class BaseRepository<TDto>
+public abstract class BaseRepository<T>
 {
     protected readonly string _connectionString;
 
@@ -13,9 +13,9 @@ public abstract class BaseRepository<TDto>
         _connectionString = connectionString;
     }
 
-    protected SqlConnection CreateConnection() => new SqlConnection(_connectionString);
+    protected SqlConnection CreateConnection() => new(_connectionString);
 
-    protected SqlCommand CreateCommand(SqlConnection connection, string procedureName, params SqlParameter[] parameters)
+    protected SqlCommand CreateCommand(SqlConnection connection, string procedureName, params SqlParameter[]? parameters)
     {
         var command = connection.CreateCommand();
         command.CommandText = procedureName;
@@ -29,7 +29,7 @@ public abstract class BaseRepository<TDto>
         return command;
     }
 
-    protected TDto? ExecuteReaderSingle(string procedureName, Func<SqlDataReader, TDto> mapFunction, params SqlParameter[] parameters)
+    protected T? ExecuteReaderSingle(string procedureName, Func<SqlDataReader, T> mapFunction, params SqlParameter[]? parameters)
     {
         using SqlConnection connection = CreateConnection();
         using SqlCommand command = CreateCommand(connection, procedureName, parameters);
@@ -44,8 +44,7 @@ public abstract class BaseRepository<TDto>
         return default;
     }
 
-
-    protected IEnumerable<TDto> ExecuteReader(string procedureName, Func<SqlDataReader, TDto> mapFunction, params SqlParameter[] parameters)
+    protected IEnumerable<T> ExecuteReader(string procedureName, Func<SqlDataReader, T> mapFunction, params SqlParameter[]? parameters)
     {
         using SqlConnection connection = CreateConnection();
         using SqlCommand command = CreateCommand(connection, procedureName, parameters);
@@ -59,7 +58,7 @@ public abstract class BaseRepository<TDto>
         }
     }
 
-    protected int ExecuteNonQuery(string procedureName, params SqlParameter[] parameters)
+    protected int ExecuteNonQuery(string procedureName, params SqlParameter[]? parameters)
     {
         using SqlConnection connection = CreateConnection();
         using SqlCommand command = CreateCommand(connection, procedureName, parameters);

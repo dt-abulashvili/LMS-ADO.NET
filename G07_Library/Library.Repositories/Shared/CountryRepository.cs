@@ -30,7 +30,7 @@ public sealed class CountryRepository : CrudRepository<CountryDto>
         new SqlParameter("@Description", dto.Description ?? (object)DBNull.Value)
     };
 
-    protected override SqlParameter[] GetUpdateParameters(CountryDto dto) => new[]
+    protected override SqlParameter[]? GetUpdateParameters(CountryDto dto) => new[]
     {
         new SqlParameter("@CountryID", dto.CountryID),
         new SqlParameter("@Name", dto.Name),
