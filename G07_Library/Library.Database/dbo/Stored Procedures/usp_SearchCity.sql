@@ -8,6 +8,7 @@ begin
 	from vw_CityDetails
 	where Name like '%' + @SearchTerm + '%'
 	   or Description like '%' + @SearchTerm + '%'
+	   or CountryName like '%' + @SearchTerm + '%'
 	order by Name;
 
 	return 0;

@@ -1,5 +1,5 @@
 ﻿create procedure usp_DeleteCountry
-	@ID int
+	@CountryID int
 as
 begin
 	set nocount on;

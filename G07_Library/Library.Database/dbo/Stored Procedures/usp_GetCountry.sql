@@ -1,12 +1,12 @@
 ﻿create procedure usp_GetCountry
-	@ID int
+	@CountryID int
 as
 begin
 	set nocount on;
 
 	select *
 	from vw_CountryDetails
-	where CountryID = @ID;
+	where CountryID = @CountryID;
 
 	return 0;
 end
