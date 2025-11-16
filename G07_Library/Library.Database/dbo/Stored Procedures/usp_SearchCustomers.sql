@@ -1,4 +1,4 @@
-﻿create procedure usp_SearchCustomer
+﻿create procedure usp_SearchCustomers
 	@SearchTerm nvarchar(100)
 as
 begin

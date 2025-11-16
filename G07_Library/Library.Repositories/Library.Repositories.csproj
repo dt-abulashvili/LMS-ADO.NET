@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Library.DTO\Library.DTO.csproj" />
+    <ProjectReference Include="..\Library.Extentions\Library.Extensions.csproj" />
   </ItemGroup>
 
 </Project>

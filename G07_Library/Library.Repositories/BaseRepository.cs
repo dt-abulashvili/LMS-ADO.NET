@@ -1,5 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 using System.Data;
+using Library.Extensions;
 
 namespace Library.Repositories;
 
@@ -14,31 +15,29 @@ public abstract class BaseRepository<T> where T : class, new()
     }
 
     private string EntityName => typeof(T).Name.Replace("Dto", string.Empty);
+    private string EntityNamePlural => Pluralizer.ToPlural(EntityName);
 
     public T? GetById(object id)
     {
-        SqlConnection connection = new(_connectionString);
-        SqlCommand command = connection.CreateCommand();
+        using SqlConnection connection = new(_connectionString);
+        using SqlCommand command = connection.CreateCommand();
+
         command.CommandText = $"usp_Get{EntityName}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue($"@{EntityName}ID", id);
        
         connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
-        
-        if (reader.Read())
-        {
-            return CreateEntityFromReader(reader);
-        }
      
-        return null;
+        return reader.Read() ? CreateEntityFromReader(reader) : null;
     }
 
     public IEnumerable<T> Search(string text)
     {
-        SqlConnection connection = new(_connectionString);
-        SqlCommand command = connection.CreateCommand();
-        command.CommandText = $"usp_Search{EntityName}";
+        using SqlConnection connection = new(_connectionString);
+        using SqlCommand command = connection.CreateCommand();
+
+        command.CommandText = $"usp_Search{EntityNamePlural}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue($"@SearchText", text);
 
@@ -56,23 +55,25 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public int Insert(T entity)
     {
-        SqlConnection connection = new(_connectionString);
-        SqlCommand command = connection.CreateCommand();
+        using SqlConnection connection = new(_connectionString);
+        using SqlCommand command = connection.CreateCommand();
+
         command.CommandText = $"usp_Insert{EntityName}";
         command.CommandType = CommandType.StoredProcedure;
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p => !(p.Name == $"{EntityName}ID") || 
-                          p.Name.EndsWith("Date") || 
-                          p.Name == "IsActive"
+            .Where(p =>
+                p.Name != $"{EntityName}ID" && 
+                p.Name != "CreateDate" &&            
+                p.Name != "UpdateDate" &&            
+                p.Name != "IsActive"                 
             );
 
         foreach (var property in properties)
         {
-            var columnName = property.Name;
             var value = property.GetValue(entity) ?? DBNull.Value;
-            command.Parameters.AddWithValue($"@{columnName}", value);
+            command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
         var idParam = new SqlParameter($"@{EntityName}ID", SqlDbType.Int)
@@ -89,22 +90,24 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public void Update(T entity)
     {
-        SqlConnection connection = new(_connectionString);
-        SqlCommand command = connection.CreateCommand();
+        using SqlConnection connection = new(_connectionString);
+        using SqlCommand command = connection.CreateCommand();
+
         command.CommandText = $"usp_Update{EntityName}";
         command.CommandType = CommandType.StoredProcedure;
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p => !(p.Name.EndsWith("Date") ||
-                          p.Name == "IsActive")
-            ); 
+            .Where(p =>
+                p.Name != "CreateDate" &&
+                p.Name != "UpdateDate" &&
+                p.Name != "IsActive"
+            );
 
         foreach (var property in properties)
         {
-            var columnName = property.Name;
             var value = property.GetValue(entity) ?? DBNull.Value;
-            command.Parameters.AddWithValue($"@{columnName}", value);
+            command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
         connection.Open();
@@ -113,8 +116,9 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public void Delete(object id)
     {
-        SqlConnection connection = new(_connectionString);
-        SqlCommand command = connection.CreateCommand();
+        using SqlConnection connection = new(_connectionString);
+        using SqlCommand command = connection.CreateCommand();
+
         command.CommandText = $"usp_Delete{EntityName}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue($"@{EntityName}ID", id);
@@ -127,12 +131,12 @@ public abstract class BaseRepository<T> where T : class, new()
     {
         T entity = new T();
         var properties = typeof(T).GetProperties();
+
         foreach (var property in properties)
         {
-            var columnName = property.Name;
-            if (!reader.IsDBNull(reader.GetOrdinal(columnName)))
+            if (!reader.IsDBNull(reader.GetOrdinal(property.Name)))
             {
-                var value = reader.GetValue(reader.GetOrdinal(columnName));
+                var value = reader.GetValue(reader.GetOrdinal(property.Name));
                 property.SetValue(entity, Convert.ChangeType(value, property.PropertyType));
             }
         }

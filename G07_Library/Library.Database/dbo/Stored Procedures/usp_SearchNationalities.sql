@@ -1,4 +1,4 @@
-﻿create procedure usp_SearchNationality
+﻿create procedure usp_SearchNationalities
 	@SearchTerm nvarchar(100)
 as
 begin

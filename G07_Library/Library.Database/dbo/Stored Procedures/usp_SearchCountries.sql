@@ -1,14 +1,13 @@
-﻿create procedure usp_SearchCity
-	@SearchTerm nvarchar(100)
+﻿create procedure usp_SearchCountries
+	@SearchTerm nvarchar(100) 
 as
 begin
 	set nocount on;
 
 	select *
-	from vw_CityDetails
+	from vw_CountryDetails
 	where Name like '%' + @SearchTerm + '%'
 	   or Description like '%' + @SearchTerm + '%'
-	   or CountryName like '%' + @SearchTerm + '%'
 	order by Name;
 
 	return 0;

@@ -1,4 +1,4 @@
-﻿create procedure usp_SearchBorrowingDetail
+﻿create procedure usp_SearchBorrowingDetails
 	@SearchTerm nvarchar(100)
 as
 begin
