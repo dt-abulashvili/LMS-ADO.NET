@@ -30,7 +30,6 @@ begin
         CONCAT_WS('|', @FirstName, @LastName, @Gender, @BirthDate, @NationalityID, @CityID, @Biography, @Comment)
     );
 
-
     if @NewHash <> @OldHash
     begin
         update Authors

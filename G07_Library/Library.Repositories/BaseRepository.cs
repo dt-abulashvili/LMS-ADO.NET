@@ -6,29 +6,30 @@ namespace Library.Repositories;
 
 public abstract class BaseRepository<T> where T : class, new()
 {
-    protected readonly string _connectionString;
+    private readonly string _connectionString;
+    private readonly string _entityName;
+    private readonly string _entityNamePlural;
 
     protected BaseRepository(string connectionString)
     {
         ArgumentException.ThrowIfNullOrEmpty(connectionString, nameof(connectionString));
         _connectionString = connectionString;
+        _entityName = typeof(T).Name.Replace("Dto", string.Empty);
+        _entityNamePlural = _entityName.ToPlural();
     }
-
-    private string EntityName => typeof(T).Name.Replace("Dto", string.Empty);
-    private string EntityNamePlural => Pluralizer.ToPlural(EntityName);
 
     public T? GetById(object id)
     {
         using SqlConnection connection = new(_connectionString);
         using SqlCommand command = connection.CreateCommand();
 
-        command.CommandText = $"usp_Get{EntityName}";
+        command.CommandText = $"usp_Get{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
-        command.Parameters.AddWithValue($"@{EntityName}ID", id);
-       
+        command.Parameters.AddWithValue($"@{_entityName}ID", id);
+
         connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
-     
+
         return reader.Read() ? CreateEntityFromReader(reader) : null;
     }
 
@@ -37,20 +38,17 @@ public abstract class BaseRepository<T> where T : class, new()
         using SqlConnection connection = new(_connectionString);
         using SqlCommand command = connection.CreateCommand();
 
-        command.CommandText = $"usp_Search{EntityNamePlural}";
+        command.CommandText = $"usp_Search{_entityNamePlural}";
         command.CommandType = CommandType.StoredProcedure;
-        command.Parameters.AddWithValue($"@SearchText", text);
+        command.Parameters.AddWithValue("@SearchText", text);
 
         connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
 
-        List<T> results = new();
         while (reader.Read())
         {
-            results.Add(CreateEntityFromReader(reader));
+            yield return CreateEntityFromReader(reader);
         }
-
-        return results;
     }
 
     public int Insert(T entity)
@@ -58,17 +56,12 @@ public abstract class BaseRepository<T> where T : class, new()
         using SqlConnection connection = new(_connectionString);
         using SqlCommand command = connection.CreateCommand();
 
-        command.CommandText = $"usp_Insert{EntityName}";
+        command.CommandText = $"usp_Insert{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p =>
-                p.Name != $"{EntityName}ID" && 
-                p.Name != "CreateDate" &&            
-                p.Name != "UpdateDate" &&            
-                p.Name != "IsActive"                 
-            );
+            .Where(p => !GetInsertIgnoredProperties().Contains(p.Name));
 
         foreach (var property in properties)
         {
@@ -76,7 +69,7 @@ public abstract class BaseRepository<T> where T : class, new()
             command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
-        var idParam = new SqlParameter($"@{EntityName}ID", SqlDbType.Int)
+        var idParam = new SqlParameter($"@{_entityName}ID", SqlDbType.Int)
         {
             Direction = ParameterDirection.Output
         };
@@ -93,16 +86,12 @@ public abstract class BaseRepository<T> where T : class, new()
         using SqlConnection connection = new(_connectionString);
         using SqlCommand command = connection.CreateCommand();
 
-        command.CommandText = $"usp_Update{EntityName}";
+        command.CommandText = $"usp_Update{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p =>
-                p.Name != "CreateDate" &&
-                p.Name != "UpdateDate" &&
-                p.Name != "IsActive"
-            );
+            .Where(p => !GetUpdateIgnoredProperties().Contains(p.Name));
 
         foreach (var property in properties)
         {
@@ -119,9 +108,9 @@ public abstract class BaseRepository<T> where T : class, new()
         using SqlConnection connection = new(_connectionString);
         using SqlCommand command = connection.CreateCommand();
 
-        command.CommandText = $"usp_Delete{EntityName}";
+        command.CommandText = $"usp_Delete{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
-        command.Parameters.AddWithValue($"@{EntityName}ID", id);
+        command.Parameters.AddWithValue($"@{_entityName}ID", id);
 
         connection.Open();
         command.ExecuteNonQuery();
@@ -142,5 +131,25 @@ public abstract class BaseRepository<T> where T : class, new()
         }
 
         return entity;
+    }
+
+    protected virtual IEnumerable<string> GetInsertIgnoredProperties()
+    {
+        return new List<string>
+        {
+            $"{_entityName}ID",
+            "CreateDate",
+            "UpdateDate",
+            "IsActive"
+        };
+    }
+
+    protected virtual IEnumerable<string> GetUpdateIgnoredProperties()
+    {
+        return new List<string>
+        {
+            "CreateDate",
+            "IsActive"
+        };
     }
 }

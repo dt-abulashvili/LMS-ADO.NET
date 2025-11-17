@@ -27,7 +27,7 @@ public static class Pluralizer
         "potato", "tomato", "hero", "echo", "veto"
     };
 
-    public static string ToPlural(string word)
+    public static string ToPlural(this string word)
     {
         if (string.IsNullOrWhiteSpace(word))
             return word;
