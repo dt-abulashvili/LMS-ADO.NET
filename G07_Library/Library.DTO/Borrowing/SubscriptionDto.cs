@@ -1,15 +1,26 @@
-﻿namespace Library.DTO.Borrowing;
+﻿using Library.DTO.Attributes;
+
+namespace Library.DTO.Borrowing;
 
 public class SubscriptionDto
 {
+    [IgnoreForInsert]
     public int SubscriptionID { get; set; }
     public int CustomerId { get; set; }
-    public string CustomerName { get; set; } = string.Empty;
     public byte DurationType { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public decimal Price { get; set; }
+
+    [IgnoreForInsert]
+    [IgnoreForUpdate]
     public bool IsActive { get; set; }
+
+    [IgnoreForInsert]
+    [IgnoreForUpdate]
     public DateTime CreateDate { get; set; }
+
+    [IgnoreForInsert]
+    [IgnoreForUpdate]
     public DateTime? UpdateDate { get; set; }
 }

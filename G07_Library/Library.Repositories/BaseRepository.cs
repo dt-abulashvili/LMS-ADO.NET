@@ -1,6 +1,8 @@
-﻿using Microsoft.Data.SqlClient;
-using System.Data;
+﻿using Library.DTO.Attributes;
 using Library.Extensions;
+using Microsoft.Data.SqlClient;
+using System.Data;
+using System.Reflection;
 
 namespace Library.Repositories;
 
@@ -61,7 +63,7 @@ public abstract class BaseRepository<T> where T : class, new()
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p => !GetInsertIgnoredProperties().Contains(p.Name));
+            .Where(p => p.GetCustomAttribute<IgnoreForInsertAttribute>() == null);
 
         foreach (var property in properties)
         {
@@ -91,7 +93,7 @@ public abstract class BaseRepository<T> where T : class, new()
 
         var properties = typeof(T)
             .GetProperties()
-            .Where(p => !GetUpdateIgnoredProperties().Contains(p.Name));
+            .Where(p => p.GetCustomAttribute<IgnoreForUpdateAttribute>() == null);
 
         foreach (var property in properties)
         {
@@ -131,25 +133,5 @@ public abstract class BaseRepository<T> where T : class, new()
         }
 
         return entity;
-    }
-
-    protected virtual IEnumerable<string> GetInsertIgnoredProperties()
-    {
-        return new List<string>
-        {
-            $"{_entityName}ID",
-            "CreateDate",
-            "UpdateDate",
-            "IsActive"
-        };
-    }
-
-    protected virtual IEnumerable<string> GetUpdateIgnoredProperties()
-    {
-        return new List<string>
-        {
-            "CreateDate",
-            "IsActive"
-        };
     }
 }
