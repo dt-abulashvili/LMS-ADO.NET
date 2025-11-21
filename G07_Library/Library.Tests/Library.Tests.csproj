@@ -17,4 +17,10 @@
     <PackageReference Include="coverlet.collector" Version="6.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Library.DTO\Library.DTO.csproj" />
+    <ProjectReference Include="..\Library.Extentions\Library.Extensions.csproj" />
+    <ProjectReference Include="..\Library.Repositories\Library.Repositories.csproj" />
+  </ItemGroup>
+
 </Project>
