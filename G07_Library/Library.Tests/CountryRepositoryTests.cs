@@ -4,9 +4,24 @@ using Microsoft.Data.SqlClient;
 
 namespace Library.Tests
 {
+    [TestFixture]
     public class CountryRepositoryTests
     {
-        private const string ConnectionString = "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
+        private const string ConnectionString =
+            "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
+
+        [OneTimeSetUp]
+        public void OneTimeSetUp()
+        {
+            DatabaseHelper.ClearDatabase();
+            DatabaseHelper.SeedDatabase();
+        }
+
+        [OneTimeTearDown]
+        public void OneTimeTearDown()
+        {
+            DatabaseHelper.ClearDatabase();
+        }
 
         [Test]
         public void Insert_ShouldInsert()
@@ -41,6 +56,48 @@ namespace Library.Tests
 
             // Act & Assert
             Assert.Throws<SqlException>(() => repository.Insert(country));
+        }
+
+        [Test]
+        public void Update_ShouldUpdate()
+        {
+            CountryRepository repository = new(ConnectionString);
+            CountryDto country = repository.GetById(1)!;
+            country.Name = $"{country.Name} Updated";
+            country.Description = "Updated Description";
+
+            // Act
+            repository.Update(country);
+            CountryDto? updatedCountry = repository.GetById(1);
+
+            // Assert
+            Assert.That(updatedCountry, Is.Not.Null);
+            Assert.That(updatedCountry!.Name, Is.EqualTo(country.Name));
+            Assert.That(updatedCountry.Description, Is.EqualTo(country.Description));
+        }
+
+        [Test]
+        public void Update_ShouldNotUpdate()
+        {
+            CountryRepository repository = new(ConnectionString);
+            CountryDto country = repository.GetById(2)!;
+            country.Name = null!;
+
+            // Act & Assert
+            Assert.Throws<SqlException>(() => repository.Update(country));
+        }
+
+        [Test]
+        public void Delete_ShouldDelete()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act
+            repository.Delete(3);
+            CountryDto? deletedCountry = repository.GetById(3);
+
+            // Assert
+            Assert.That(deletedCountry, Is.Null);
         }
     }
 }
