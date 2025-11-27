@@ -99,5 +99,64 @@ namespace Library.Tests
             // Assert
             Assert.That(deletedCountry, Is.Null);
         }
+
+        [Test]
+        public void Delete_ShouldNotDelete_NonExistentId()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act & Assert
+            Assert.DoesNotThrow(() => repository.Delete(999));
+        }
+
+        [Test]
+        public void GetById_ShouldReturnCountry_WhenFound()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act
+            CountryDto? country = repository.GetById(1);
+
+            // Assert
+            Assert.That(country, Is.Not.Null);
+            Assert.That(country!.Name, Is.EqualTo("USA"));
+        }
+
+        [Test]
+        public void GetById_ShouldReturnNull_WhenNotFound()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act
+            CountryDto? country = repository.GetById(999);
+
+            // Assert
+            Assert.That(country, Is.Null);
+        }
+
+        [Test]
+        public void Search_ShouldReturnResults()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act
+            IEnumerable<CountryDto> results = repository.Search("a");
+
+            // Assert
+            Assert.That(results, Is.Not.Empty);
+            Assert.That(results.Any(c => c.Name.Contains("Canada")));
+            Assert.That(results.Any(c => c.Name.Contains("Armenia")));
+        }
+
+        public void Search_ShouldReturnEmpty_WhenNoResults()
+        {
+            CountryRepository repository = new(ConnectionString);
+
+            // Act
+            IEnumerable<CountryDto> results = repository.Search("NonExistentCountry");
+
+            // Assert
+            Assert.That(results, Is.Empty);
+        }
     }
 }

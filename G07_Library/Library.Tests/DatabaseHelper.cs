@@ -10,7 +10,7 @@ namespace Library.Tests
         {
             using SqlConnection connection = new(ConnectionString);
             connection.Open();
-            //todo: Clear all other tables and reset their identity columns.
+
             using SqlCommand command = new(@"
                 -- Delete children first
                 delete from BorrowingsDetails;
@@ -50,7 +50,7 @@ namespace Library.Tests
         {
             using SqlConnection connection = new(ConnectionString);
             connection.Open();
-            //todo: Seed all other necessary tables with minimum 3 records in each of them.
+
             using SqlCommand command = new(@"
                 insert into Countries (Name, Description) values
                 ('USA', 'United States of America'),
