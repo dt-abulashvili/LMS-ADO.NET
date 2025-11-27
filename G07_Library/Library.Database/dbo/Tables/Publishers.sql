@@ -3,7 +3,7 @@
 	Name nvarchar(50) not null check (len(Name) > 2),
 	Email nvarchar(50) not null check (Email like '%@%.%') unique,
 	Phone varchar(50) not null,
-	Website nvarchar(50) check (Website like '%.%.%') unique,
+	Website nvarchar(50) check (Website like '%.%.%'),
 	AddressLine1 nvarchar(150) not null,
 	AddressLine2 nvarchar(150),
 	ZipCode varchar(20),

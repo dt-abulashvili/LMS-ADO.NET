@@ -7,7 +7,7 @@
 	Price money not null check (Price >= 0),
 	IsActive bit not null default 1,
 	CreateDate datetime not null default GETDATE(),
-	UpdateDate datetime null,
+	UpdateDate datetime,
 	foreign key (CustomerID) references Customers(CustomerID),
 	check (EndDate > StartDate)
 )

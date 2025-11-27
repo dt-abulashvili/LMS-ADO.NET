@@ -8,7 +8,7 @@ namespace Library.Tests
     public class CountryRepositoryTests
     {
         private const string ConnectionString =
-            "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
+            "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
 
         [OneTimeSetUp]
         public void OneTimeSetUp()

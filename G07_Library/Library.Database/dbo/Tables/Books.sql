@@ -3,7 +3,7 @@
 	Title nvarchar(225) not null check (len(Title) > 1),
 	Annotation nvarchar(max) not null,
 	PublisherID int,
-	ISBN varchar(13) not null unique check (len(replace(ISBN, '-', '')) in (10, 13)),
+	ISBN varchar(20) not null unique check (len(replace(ISBN, '-', '')) in (10, 13)),
 	PublishedYear int not null check (PublishedYear <= YEAR(GETDATE())),
 	Condition tinyint not null check (Condition between 1 and 5),
 	Comment nvarchar(500),

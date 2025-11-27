@@ -150,7 +150,4 @@
     <Build Include="dbo\Stored Procedures\usp_AssignGenre.sql" />
     <Build Include="dbo\Stored Procedures\usp_UnassignGenre.sql" />
   </ItemGroup>
-  <ItemGroup>
-    <None Include="Library.Database.publish.xml" />
-  </ItemGroup>
 </Project>

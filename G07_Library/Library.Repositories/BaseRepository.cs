@@ -32,7 +32,12 @@ public abstract class BaseRepository<T> where T : class, new()
         connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
 
-        return reader.Read() ? CreateEntityFromReader(reader) : null;
+        if (reader.Read())
+        {
+            return CreateEntityFromReader(reader);
+        }
+
+        return null;
     }
 
     public IEnumerable<T> Search(string text)
@@ -125,11 +130,30 @@ public abstract class BaseRepository<T> where T : class, new()
 
         foreach (var property in properties)
         {
-            if (!reader.IsDBNull(reader.GetOrdinal(property.Name)))
+            int ordinal;
+            try
             {
-                var value = reader.GetValue(reader.GetOrdinal(property.Name));
-                property.SetValue(entity, Convert.ChangeType(value, property.PropertyType));
+                ordinal = reader.GetOrdinal(property.Name);
             }
+            catch (IndexOutOfRangeException)
+            {
+                continue;
+            }
+
+            if (reader.IsDBNull(ordinal))
+            {
+                property.SetValue(entity, null);
+                continue;
+            }
+
+            var rawValue = reader.GetValue(ordinal);
+
+            var targetType = Nullable.GetUnderlyingType(property.PropertyType)
+                             ?? property.PropertyType;
+
+            var safeValue = Convert.ChangeType(rawValue, targetType);
+
+            property.SetValue(entity, safeValue);
         }
 
         return entity;
