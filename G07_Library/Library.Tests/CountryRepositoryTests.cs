@@ -10,15 +10,15 @@ namespace Library.Tests
         private const string ConnectionString =
             "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
 
-        [OneTimeSetUp]
-        public void OneTimeSetUp()
+        [SetUp]
+        public void SetUp()
         {
             DatabaseHelper.ClearDatabase();
             DatabaseHelper.SeedDatabase();
         }
 
-        [OneTimeTearDown]
-        public void OneTimeTearDown()
+        [TearDown]
+        public void TearDown()
         {
             DatabaseHelper.ClearDatabase();
         }
@@ -148,6 +148,7 @@ namespace Library.Tests
             Assert.That(results.Any(c => c.Name.Contains("Armenia")));
         }
 
+        [Test]
         public void Search_ShouldReturnEmpty_WhenNoResults()
         {
             CountryRepository repository = new(ConnectionString);
