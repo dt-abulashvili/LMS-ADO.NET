@@ -47,7 +47,7 @@ public abstract class BaseRepository<T> where T : class, new()
 
         command.CommandText = $"usp_Search{_entityNamePlural}";
         command.CommandType = CommandType.StoredProcedure;
-        command.Parameters.AddWithValue("@SearchText", text);
+        command.Parameters.AddWithValue("@SearchTerm", text);
 
         connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
