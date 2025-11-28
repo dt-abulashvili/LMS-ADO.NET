@@ -8,17 +8,19 @@ namespace Library.Tests
     public class CountryRepositoryTests
     {
         private const string ConnectionString =
-            "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
+            "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
 
-        [SetUp]
-        public void SetUp()
+        private CountryRepository _repository = new(ConnectionString);
+
+        [OneTimeSetUp]
+        public void OneTimeSetUp()
         {
             DatabaseHelper.ClearDatabase();
             DatabaseHelper.SeedDatabase();
         }
 
-        [TearDown]
-        public void TearDown()
+        [OneTimeTearDown]
+        public void OneTimeTearDown()
         {
             DatabaseHelper.ClearDatabase();
         }
@@ -26,7 +28,6 @@ namespace Library.Tests
         [Test]
         public void Insert_ShouldInsert()
         {
-            CountryRepository repository = new(ConnectionString);
             CountryDto country = new()
             {
                 Name = "Georgia",
@@ -34,8 +35,8 @@ namespace Library.Tests
             };
 
             // Act
-            int newCountryId = repository.Insert(country);
-            CountryDto? insertedCountry = repository.GetById(newCountryId);
+            int newCountryId = _repository.Insert(country);
+            CountryDto? insertedCountry = _repository.GetById(newCountryId);
 
             // Assert
             Assert.That(newCountryId, Is.GreaterThan(0));
@@ -47,7 +48,6 @@ namespace Library.Tests
         [Test]
         public void Insert_ShouldNotInsert()
         {
-            CountryRepository repository = new(ConnectionString);
             CountryDto country = new()
             {
                 Name = null!,
@@ -55,20 +55,19 @@ namespace Library.Tests
             };
 
             // Act & Assert
-            Assert.Throws<SqlException>(() => repository.Insert(country));
+            Assert.Throws<SqlException>(() => _repository.Insert(country));
         }
 
         [Test]
         public void Update_ShouldUpdate()
         {
-            CountryRepository repository = new(ConnectionString);
-            CountryDto country = repository.GetById(1)!;
+            CountryDto country = _repository.GetById(1)!;
             country.Name = $"{country.Name} Updated";
             country.Description = "Updated Description";
 
             // Act
-            repository.Update(country);
-            CountryDto? updatedCountry = repository.GetById(1);
+            _repository.Update(country);
+            CountryDto? updatedCountry = _repository.GetById(1);
 
             // Assert
             Assert.That(updatedCountry, Is.Not.Null);
@@ -140,12 +139,12 @@ namespace Library.Tests
             CountryRepository repository = new(ConnectionString);
 
             // Act
-            IEnumerable<CountryDto> results = repository.Search("a");
+            IEnumerable<CountryDto> results = repository.Search("Azer");
 
             // Assert
             Assert.That(results, Is.Not.Empty);
-            Assert.That(results.Any(c => c.Name.Contains("Canada")));
-            Assert.That(results.Any(c => c.Name.Contains("Armenia")));
+            Assert.That(results.Any(c => c.Name.Contains("Azerbaijan")));
+            Assert.That(results.Any(c => c.Description.Contains("Country in the Caucasus")));
         }
 
         [Test]

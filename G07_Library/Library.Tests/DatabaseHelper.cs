@@ -4,7 +4,7 @@ namespace Library.Tests
 {
     internal static class DatabaseHelper
     {
-        private const string ConnectionString = "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
+        private const string ConnectionString = "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
 
         internal static void ClearDatabase()
         {
@@ -55,7 +55,8 @@ namespace Library.Tests
                 insert into Countries (Name, Description) values
                 ('USA', 'United States of America'),
                 ('Canada', 'Country in North America'),
-                ('Armenia', 'Country in the Caucasus');
+                ('Armenia', 'Country in the Caucasus'),
+                ('Azerbaijan', 'Country in the Caucasus');
                 
                 insert into Nationalities (Name) values
                 ('Armenian'),
