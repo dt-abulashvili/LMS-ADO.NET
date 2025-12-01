@@ -1,4 +1,4 @@
-﻿create procedure usp_UpdateCustomers
+﻿create procedure usp_UpdateCustomer
 	@CustomerID int,
 	@FirstName nvarchar(50),
 	@LastName nvarchar(50),
@@ -8,7 +8,8 @@
 	@AddressLine1 nvarchar(150),
 	@AddressLine2 nvarchar(150) = null,
 	@ZipCode varchar(20) = null,
-	@CityID int = null
+	@CityID int = null,
+	@RegistrationDate date = null
 as
 begin
 	set nocount on;
@@ -23,6 +24,7 @@ begin
 		AddressLine2 = @AddressLine2,
 		ZipCode = @ZipCode,
 		CityID = @CityID,
+		RegistrationDate = ISNULL(@RegistrationDate, RegistrationDate),
 		UpdateDate = GETDATE()
 	where CustomerID = @CustomerID
 

@@ -11,9 +11,6 @@ begin
 	   or Gender like '%' + @SearchTerm + '%'
 	   or Biography like '%' + @SearchTerm + '%'
 	   or Comment like '%' + @SearchTerm + '%'
-	   or Nationality like '%' + @SearchTerm + '%'
-	   or City like '%' + @SearchTerm + '%'
-	   or Country like '%' + @SearchTerm + '%'
 	   or BirthDate like '%' + @SearchTerm + '%'
 	order by FirstName, LastName;
 

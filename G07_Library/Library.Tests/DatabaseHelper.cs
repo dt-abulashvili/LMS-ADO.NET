@@ -1,17 +1,15 @@
-﻿using Microsoft.Data.SqlClient;
+﻿namespace Library.Tests;
 
-namespace Library.Tests
+internal static class DatabaseHelper
 {
-    internal static class DatabaseHelper
+    private const string ConnectionString = "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
+
+    internal static void ClearDatabase()
     {
-        private const string ConnectionString = "Server=.;Database=G07_Library_DEV;Integrated Security=True;TrustServerCertificate=True;";
+        using SqlConnection connection = new(ConnectionString);
+        connection.Open();
 
-        internal static void ClearDatabase()
-        {
-            using SqlConnection connection = new(ConnectionString);
-            connection.Open();
-
-            using SqlCommand command = new(@"
+        using SqlCommand command = new(@"
                 -- Delete children first
                 delete from BorrowingsDetails;
                 delete from Borrowings;
@@ -43,15 +41,15 @@ namespace Library.Tests
                 dbcc checkident ('Subscriptions', reseed, 0);
                 dbcc checkident ('Borrowings', reseed, 0);
             ", connection);
-            command.ExecuteNonQuery();
-        }
+        command.ExecuteNonQuery();
+    }
 
-        internal static void SeedDatabase()
-        {
-            using SqlConnection connection = new(ConnectionString);
-            connection.Open();
+    internal static void SeedDatabase()
+    {
+        using SqlConnection connection = new(ConnectionString);
+        connection.Open();
 
-            using SqlCommand command = new(@"
+        using SqlCommand command = new(@"
                 insert into Countries (Name, Description) values
                 ('USA', 'United States of America'),
                 ('Canada', 'Country in North America'),
@@ -118,7 +116,6 @@ namespace Library.Tests
                 (2, 2, 1, 9.99),
                 (3, 3, 1, 0);
             ", connection);
-            command.ExecuteNonQuery();
-        }
+        command.ExecuteNonQuery();
     }
 }

@@ -15,7 +15,7 @@ public class CustomerDto
     public string? AddressLine2 { get; set; }
     public string? ZipCode { get; set; }
     public int? CityID { get; set; }
-    public DateTime RegistrationDate { get; set; }
+    public DateTime? RegistrationDate { get; set; }
 
     [IgnoreForInsert]
     [IgnoreForUpdate]

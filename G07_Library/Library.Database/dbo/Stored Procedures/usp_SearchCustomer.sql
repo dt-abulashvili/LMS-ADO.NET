@@ -1,4 +1,4 @@
-﻿create procedure usp_SearchCustomers
+﻿create procedure usp_SearchCustomer
 	@SearchTerm nvarchar(100)
 as
 begin
@@ -14,10 +14,7 @@ begin
 	   or AddressLine1 like '%' + @SearchTerm + '%'
 	   or AddressLine2 like '%' + @SearchTerm + '%'
 	   or ZipCode like '%' + @SearchTerm + '%'
-	   or City like '%' + @SearchTerm + '%'
-	   or Country like '%' + @SearchTerm + '%'
 	   or RegistrationDate like '%' + @SearchTerm + '%'
-	   or DurationType like '%' + @SearchTerm + '%'
 	order by FirstName, LastName;
 
 	return 0;

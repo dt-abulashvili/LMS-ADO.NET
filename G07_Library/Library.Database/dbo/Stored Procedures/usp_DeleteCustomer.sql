@@ -1,4 +1,4 @@
-﻿create procedure usp_DeleteCustomers
+﻿create procedure usp_DeleteCustomer
 	@CustomerID int
 as
 begin

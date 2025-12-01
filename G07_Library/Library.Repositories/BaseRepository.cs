@@ -73,6 +73,10 @@ public abstract class BaseRepository<T> where T : class, new()
         foreach (var property in properties)
         {
             var value = property.GetValue(entity) ?? DBNull.Value;
+
+            if (value == null)
+                continue;
+
             command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
