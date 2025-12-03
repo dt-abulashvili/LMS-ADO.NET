@@ -13,8 +13,6 @@ begin
 	   or AddressLine1 like '%' + @SearchTerm + '%'
 	   or AddressLine2 like '%' + @SearchTerm + '%'
 	   or ZipCode like '%' + @SearchTerm + '%'
-	   or City like '%' + @SearchTerm + '%'
-	   or Country like '%' + @SearchTerm + '%'
 	order by Name;
 
 	return 0;

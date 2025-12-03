@@ -1,11 +1,5 @@
 ﻿create view vw_BorrowingDetailDetails
 as
-select bd.BookID, b.Title as BookTitle,
-	   bd.BorrowingID, 
-	   cu.FirstName, cu.LastName,
+select bd.BookID, bd.BorrowingID, 
 	   bd.Quantity, bd.UnitPrice
 from BorrowingsDetails bd
-	inner join Books b on bd.BookID = b.BookID
-	inner join Borrowings br on bd.BorrowingID = br.BorrowingID
-	inner join Customers cu on br.CustomerID = cu.CustomerID
-where b.IsActive = 1 and cu.IsActive = 1 and br.IsCancelled = 0

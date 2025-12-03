@@ -88,8 +88,8 @@ internal static class DatabaseHelper
 
                 insert into Books (Title, Annotation, PublisherID, ISBN, PublishedYear, Condition) values
                 ('The Great Adventure', 'An epic journey through uncharted lands.', 1, '978-3-16-148410-0', 2020, 5),
-                ('Mystery of the Old Mansion', 'A thrilling mystery novel set in a haunted mansion.', 2, '978-1-234-56789-7', 2018, 4),
-                ('Science Wonders', 'Exploring the marvels of modern science.', 3, '978-0-306-40615-7', 2021, 3);
+                ('Science Wonders', 'Exploring the marvels of modern science.', 3, '978-0-306-40615-7', 2021, 3),
+                ('Mystery of the Old Mansion', 'A thrilling mystery novel set in a haunted mansion.', 2, '978-1-234-56789-7', 2018, 4);
 
                 insert into Subscriptions (CustomerID, DurationType, StartDate, EndDate, Price) values
                 (1, 4, '2024-01-01', '2025-01-01', 9.99),

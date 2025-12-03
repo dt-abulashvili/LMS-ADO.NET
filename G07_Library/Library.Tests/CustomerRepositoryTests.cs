@@ -1,5 +1,4 @@
 ﻿using Library.DTO.People;
-using Library.DTO.Shared;
 using Library.Repositories;
 
 namespace Library.Tests;

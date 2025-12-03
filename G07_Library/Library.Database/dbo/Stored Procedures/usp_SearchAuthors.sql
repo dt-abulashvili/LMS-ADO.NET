@@ -6,7 +6,7 @@ begin
 
 	select *
 	from vw_AuthorDetails
-	where FirstName like '%' + @SearchTerm + '%'
+	where FirstName like '%' + @SearchTerm + '%'  
 	   or LastName like '%' + @SearchTerm + '%'
 	   or Gender like '%' + @SearchTerm + '%'
 	   or Biography like '%' + @SearchTerm + '%'

@@ -126,7 +126,7 @@
     <Build Include="dbo\Stored Procedures\usp_UpdateCustomer.sql" />
     <Build Include="dbo\Stored Procedures\usp_DeleteCustomer.sql" />
     <Build Include="dbo\Stored Procedures\usp_GetCustomer.sql" />
-    <Build Include="dbo\Stored Procedures\usp_SearchCustomer.sql" />
+    <Build Include="dbo\Stored Procedures\usp_SearchCustomers.sql" />
     <Build Include="dbo\Stored Procedures\usp_InsertSubscription.sql" />
     <Build Include="dbo\Stored Procedures\usp_UpdateSubscription.sql" />
     <Build Include="dbo\Stored Procedures\usp_DeleteSubscription.sql" />
