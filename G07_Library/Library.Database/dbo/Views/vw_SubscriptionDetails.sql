@@ -1,8 +1,5 @@
 ﻿create view vw_SubscriptionDetails
 as
-select s.SubscriptionID, 
-	   cu.FirstName, cu.LastName,
-	   s.DurationType, s.StartDate, s.EndDate, s.Price
+select s.SubscriptionID, s.DurationType, s.StartDate, s.EndDate, s.Price, s.CustomerID
 from Subscriptions s
-	inner join Customers cu on s.CustomerID = cu.CustomerID
-where s.IsActive = 1 and cu.IsActive = 1
+where s.IsActive = 1
