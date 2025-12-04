@@ -9,6 +9,9 @@ public class SubscriptionDto
     public int CustomerId { get; set; }
     public byte DurationType { get; set; }
     public DateTime StartDate { get; set; }
+
+    [IgnoreForInsert]
+    [IgnoreForUpdate]
     public DateTime EndDate { get; set; }
     public decimal Price { get; set; }
 
