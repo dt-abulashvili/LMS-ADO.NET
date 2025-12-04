@@ -4,12 +4,15 @@ using Library.Repositories;
 namespace Library.Tests;
 
 [TestFixture]
-internal class CityRepositoryTests
+internal class CityRepositoryTests : BaseTest
 {
-    private const string ConnectionString =
-    "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
+    private CityRepository _repository;
 
-    private CityRepository _repository = new(ConnectionString);
+    [SetUp]
+    public void Setup()
+    {
+        _repository = new CityRepository(TestConnectionString);
+    }
 
     [OneTimeSetUp]
     public void OneTimeSetUp()

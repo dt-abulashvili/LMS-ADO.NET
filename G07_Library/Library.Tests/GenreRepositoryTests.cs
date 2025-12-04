@@ -1,16 +1,18 @@
 ﻿using Library.DTO.Books;
-using Library.DTO.Shared;
 using Library.Repositories;
 
 namespace Library.Tests;
 
 [TestFixture]
-internal class GenreRepositoryTests
+internal class GenreRepositoryTests : BaseTest
 {
-    private const string ConnectionString =
-    "Server=CAI-A-1\\MSSQLSERVER03;Database=G07_LibraryTEST;Integrated Security=True;TrustServerCertificate=True;";
+    private GenreRepository _repository;
 
-    private GenreRepository _repository = new(ConnectionString);
+    [SetUp]
+    public void Setup()
+    {
+        _repository = new GenreRepository(TestConnectionString);
+    }
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
@@ -31,20 +33,20 @@ internal class GenreRepositoryTests
         GenreDto genre = new()
         {
             Name = "Scient Fiction",
-            Description = "Books that explore imaginative and futuristic concepts.",
+            ParentID = 1,
             IsForKids = false
         };
         // Act
         int newGenreId = _repository.Insert(genre);
         GenreDto? insertedGenre = _repository.GetById(newGenreId);
+
         // Assert
         Assert.That(newGenreId, Is.GreaterThan(0));
         Assert.That(newGenreId, Is.EqualTo(insertedGenre!.GenreID));
         Assert.That(insertedGenre, Is.Not.Null);
         Assert.That(insertedGenre.Name, Is.EqualTo(genre.Name));
-        Assert.That(insertedGenre.Description, Is.EqualTo(genre.Description));
+        Assert.That(insertedGenre.ParentID, Is.EqualTo(genre.ParentID));
         Assert.That(insertedGenre.IsForKids, Is.EqualTo(genre.IsForKids));
-        Assert.That(insertedGenre.ParentID, Is.Null);
     }
 
     [Test]
@@ -93,6 +95,7 @@ internal class GenreRepositoryTests
         // Act
         _repository.Delete(2);
         GenreDto? deletedGenre = _repository.GetById(2);
+
         // Assert
         Assert.That(deletedGenre, Is.Null);
     }

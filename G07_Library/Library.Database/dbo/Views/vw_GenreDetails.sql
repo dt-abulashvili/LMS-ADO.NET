@@ -1,8 +1,6 @@
 ﻿create view vw_GenreDetails
 as
-select g.GenreID, g.Name, 
-	   p.Name as ParentGenre,
-	   g.Description, g.IsForKids
+select g.GenreID, g.Name, g.ParentID, g.Description, 
+	   g.IsForKids, g.IsActive, g.CreateDate, g.UpdateDate
 from Genres g
-	left join Genres p on g.ParentID = p.GenreID
-where g.IsActive = 1 and (p.IsActive = 1 or p.GenreID is null)
+where g.IsActive = 1

@@ -1,4 +1,6 @@
-﻿namespace Library.Tests;
+﻿using Library.Repositories;
+
+namespace Library.Tests;
 
 internal static class DatabaseHelper
 {
@@ -92,12 +94,12 @@ internal static class DatabaseHelper
                 ('Mystery of the Old Mansion', 'A thrilling mystery novel set in a haunted mansion.', 2, '978-1-234-56789-7', 2018, 4);
 
                 insert into Subscriptions (CustomerID, DurationType, StartDate, EndDate, Price) values
-                (1, 4, '2024-01-01', '2025-01-01', 9.99),
+                (1, 4, '2025-12-01', '2026-12-01', 9.99),
                 (2, 2, '2024-01-01', '2024-04-01', 99.99),
                 (3, 3, '2024-02-01', '2024-08-01', 9.99);
 
                 insert into Borrowings (CustomerID, SubscriptionID, BorrowDate, DueDate) values
-                (1, 1, '2024-03-01', '2024-03-15'),
+                (1, 1, '2025-12-04', '2025-12-18'),
                 (2, null, '2024-03-05', '2024-03-20'),
                 (3, 3, '2024-03-10', '2024-03-25'); 
 

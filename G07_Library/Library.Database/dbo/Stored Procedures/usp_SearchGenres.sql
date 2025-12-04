@@ -7,7 +7,6 @@ begin
 	select *
 	from vw_GenreDetails
 	where Name like '%' + @SearchTerm + '%'
-	   or ParentGenre like '%' + @SearchTerm + '%'
 	   or Description like '%' + @SearchTerm + '%'
 	order by Name;
 	return 0;
