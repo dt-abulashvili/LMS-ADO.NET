@@ -11,7 +11,7 @@ internal class CountryRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new CountryRepository(TestConnectionString);
+        _repository = new CountryRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

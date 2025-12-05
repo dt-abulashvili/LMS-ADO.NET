@@ -11,7 +11,7 @@ internal class BorrowingRepositoryTests : BaseTest
 	[SetUp]
 	public void Setup()
 	{
-		_repository = new BorrowingRepository(TestConnectionString);
+		_repository = new BorrowingRepository(_testConnectionString);
 	}
 
 	[OneTimeSetUp]

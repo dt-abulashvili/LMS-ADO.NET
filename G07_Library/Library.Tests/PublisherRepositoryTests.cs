@@ -11,7 +11,7 @@ internal class PublisherRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new PublisherRepository(TestConnectionString);
+        _repository = new PublisherRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

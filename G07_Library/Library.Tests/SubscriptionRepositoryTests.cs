@@ -10,7 +10,7 @@ internal class SubscriptionRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new SubscriptionRepository(TestConnectionString);
+        _repository = new SubscriptionRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

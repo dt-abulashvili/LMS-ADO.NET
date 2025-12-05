@@ -11,7 +11,7 @@ internal class CustomerRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new CustomerRepository(TestConnectionString);
+        _repository = new CustomerRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

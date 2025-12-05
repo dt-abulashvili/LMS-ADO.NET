@@ -11,7 +11,7 @@ internal class NationalityRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new NationalityRepository(TestConnectionString);
+        _repository = new NationalityRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

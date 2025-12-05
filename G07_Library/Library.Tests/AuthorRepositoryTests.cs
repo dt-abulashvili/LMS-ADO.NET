@@ -11,7 +11,7 @@ internal class AuthorRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new AuthorRepository(TestConnectionString);
+        _repository = new AuthorRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

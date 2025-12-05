@@ -11,7 +11,7 @@ internal class BookRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new BookRepository(TestConnectionString);
+        _repository = new BookRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

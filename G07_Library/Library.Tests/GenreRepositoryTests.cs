@@ -11,7 +11,7 @@ internal class GenreRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new GenreRepository(TestConnectionString);
+        _repository = new GenreRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]

@@ -11,7 +11,7 @@ internal class CityRepositoryTests : BaseTest
     [SetUp]
     public void Setup()
     {
-        _repository = new CityRepository(TestConnectionString);
+        _repository = new CityRepository(_testConnectionString);
     }
 
     [OneTimeSetUp]
