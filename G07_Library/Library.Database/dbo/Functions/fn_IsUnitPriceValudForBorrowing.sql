@@ -1,4 +1,4 @@
-﻿create function fn_IsUnitPriceValudForBorrowing (
+﻿create function fn_IsUnitPriceValidForBorrowing (
 	@BorrowingID int,
 	@UnitPrice money
 )

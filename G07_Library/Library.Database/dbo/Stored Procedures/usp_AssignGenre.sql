@@ -17,12 +17,12 @@ begin
 		return;
 	end
 
-	if exists (select 1 from GenreBook where BookID = @BookID and GenreID = @GenreID)
+	if exists (select 1 from GenreBooks where BookID = @BookID and GenreID = @GenreID)
 	begin
 		raiserror('GenreID %d is already assigned to BookID %d.', 16, 1, @GenreID, @BookID);
 		return;
 	end
 
-	insert into GenreBook(BookID, GenreID)
+	insert into GenreBooks(BookID, GenreID)
 	values (@BookID, @GenreID);
 end

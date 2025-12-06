@@ -4,14 +4,14 @@ using Library.Repositories;
 namespace Library.Tests;
 
 [TestFixture]
-internal class CityRepositoryTests : BaseTest
+internal class CityRepositoryTests : ConfigurationManager
 {
     private CityRepository _repository;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new CityRepository(_testConnectionString);
+        _repository = new CityRepository(ConnectionString);
     }
 
     [OneTimeSetUp]

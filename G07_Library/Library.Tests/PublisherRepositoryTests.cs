@@ -4,14 +4,14 @@ using Library.Repositories;
 namespace Library.Tests;
 
 [TestFixture]
-internal class PublisherRepositoryTests : BaseTest
+internal class PublisherRepositoryTests : ConfigurationManager
 {
     private PublisherRepository _repository;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new PublisherRepository(_testConnectionString);
+        _repository = new PublisherRepository(ConnectionString);
     }
 
     [OneTimeSetUp]

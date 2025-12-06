@@ -4,14 +4,14 @@ using Library.Repositories;
 namespace Library.Tests;
 
 [TestFixture]
-internal class BorrowingRepositoryTests : BaseTest
+internal class BorrowingRepositoryTests : ConfigurationManager
 {
 	private BorrowingRepository _repository;
 
 	[SetUp]
 	public void Setup()
 	{
-		_repository = new BorrowingRepository(_testConnectionString);
+		_repository = new BorrowingRepository(ConnectionString);
 	}
 
 	[OneTimeSetUp]

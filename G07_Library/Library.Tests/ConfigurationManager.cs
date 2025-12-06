@@ -2,7 +2,7 @@
 
 namespace Library.Tests;
 
-internal static class ConfigurationManager
+internal class ConfigurationManager
 {
     static ConfigurationManager()
     {

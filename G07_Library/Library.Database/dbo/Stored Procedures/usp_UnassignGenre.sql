@@ -17,12 +17,12 @@ begin
 		return;
 	end
 
-	if not exists (select 1 from GenreBook where BookID = @BookID and GenreID = @GenreID)
+	if not exists (select 1 from GenreBooks where BookID = @BookID and GenreID = @GenreID)
 	begin
 		raiserror('GenreID %d is not assigned to BookID %d.', 16, 1, @GenreID, @BookID);
 		return;
 	end
 
-	delete from GenreBook
+	delete from GenreBooks
 	where BookID = @BookID and GenreID = @GenreID;
 end

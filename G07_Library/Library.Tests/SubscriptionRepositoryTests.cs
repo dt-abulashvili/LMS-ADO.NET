@@ -3,14 +3,14 @@ using Library.Repositories;
 
 namespace Library.Tests;
 
-internal class SubscriptionRepositoryTests : BaseTest
+internal class SubscriptionRepositoryTests : ConfigurationManager
 {
     private SubscriptionRepository _repository;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new SubscriptionRepository(_testConnectionString);
+        _repository = new SubscriptionRepository(ConnectionString);
     }
 
     [OneTimeSetUp]

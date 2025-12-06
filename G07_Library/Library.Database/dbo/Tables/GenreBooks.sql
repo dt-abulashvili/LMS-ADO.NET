@@ -1,4 +1,4 @@
-﻿create table GenreBook(
+﻿create table GenreBooks(
 	GenreID int not null,
 	BookID int not null,
 	primary key (GenreID, BookID),

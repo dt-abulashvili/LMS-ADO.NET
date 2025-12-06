@@ -4,14 +4,14 @@ using Library.Repositories;
 namespace Library.Tests;
 
 [TestFixture]
-internal class GenreRepositoryTests : BaseTest
+internal class GenreRepositoryTests : ConfigurationManager
 {
     private GenreRepository _repository;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new GenreRepository(_testConnectionString);
+        _repository = new GenreRepository(ConnectionString);
     }
 
     [OneTimeSetUp]
