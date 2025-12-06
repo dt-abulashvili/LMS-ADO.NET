@@ -18,7 +18,7 @@ internal static class DatabaseHelper
                 delete from Subscriptions;
 
                 delete from AuthorBooks;
-                delete from GenreBook;
+                delete from GenreBooks;
 
                 delete from Books;
 
@@ -81,7 +81,8 @@ internal static class DatabaseHelper
                 insert into Authors (FirstName, LastName, Gender, NationalityID) values
                 ('John', 'Doe', 'M', 2),
                 ('Jane', 'Smith', 'F', 3),
-                ('Emily', 'Johnson', 'F', 1);
+                ('Emily', 'Johnson', 'F', 1),
+                ('Robert', 'Brown', 'M', 2);
 
                 insert into Customers (FirstName, LastName, Email, Phone, PIN, AddressLine1, CityID) values
                 ('Anna', 'Petrosyan', 'anna.petrosyan@example.com', '+995-599-123456', '452100', '12 Rustaveli Avenue', 1),
@@ -91,7 +92,8 @@ internal static class DatabaseHelper
                 insert into Books (Title, Annotation, PublisherID, ISBN, PublishedYear, Condition) values
                 ('The Great Adventure', 'An epic journey through uncharted lands.', 1, '978-3-16-148410-0', 2020, 5),
                 ('Science Wonders', 'Exploring the marvels of modern science.', 3, '978-0-306-40615-7', 2021, 3),
-                ('Mystery of the Old Mansion', 'A thrilling mystery novel set in a haunted mansion.', 2, '978-1-234-56789-7', 2018, 4);
+                ('Mystery of the Old Mansion', 'A thrilling mystery novel set in a haunted mansion.', 2, '978-1-234-56789-7', 2018, 4),
+                ('Fantasy Realm', 'Dive into a world of magic and mythical creatures.', 1, '978-1-86197-876-9', 2019, 5);
 
                 insert into Subscriptions (CustomerID, DurationType, StartDate, EndDate, Price) values
                 (1, 4, '2025-12-01', '2026-12-01', 9.99),
@@ -103,7 +105,7 @@ internal static class DatabaseHelper
                 (2, null, '2024-03-05', '2024-03-20'),
                 (3, 3, '2024-03-10', '2024-03-25'); 
 
-                insert into GenreBook (GenreID, BookID) values
+                insert into GenreBooks (GenreID, BookID) values
                 (1, 3),
                 (2, 1),
                 (3, 2);

@@ -27,7 +27,7 @@ public sealed class GenreBookRepository
         cmd.ExecuteNonQuery();
     }
 
-    public void UnassignAuthorFromBook(int bookId, int genreId)
+    public void UnassignGenreFromBook(int bookId, int genreId)
     {
         using SqlConnection conn = new(_connectionString);
         using SqlCommand cmd = conn.CreateCommand();
