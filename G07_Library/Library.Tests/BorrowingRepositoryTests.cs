@@ -1,20 +1,28 @@
 using Library.DTO.Borrowing;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class BorrowingRepositoryTests : ConfigurationManager
 {
-	private BorrowingRepository _repository;
+    private UnitOfWork _uow = null!;
+    private IBorrowingRepository _repository = null!;
 
-	[SetUp]
-	public void Setup()
-	{
-		_repository = new BorrowingRepository(ConnectionString);
-	}
+    [SetUp]
+    public void Setup()
+    {
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Borrowings;
+    }
 
-	[OneTimeSetUp]
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
+    }
+    [OneTimeSetUp]
 	public void OneTimeSetUp()
 	{
 		DatabaseHelper.ClearDatabase();
@@ -119,7 +127,7 @@ internal class BorrowingRepositoryTests : ConfigurationManager
 
 		// Assert
 		Assert.That(borrowing, Is.Not.Null);
-		Assert.That(borrowing.CustomerId, Is.EqualTo(1));
+		Assert.That(borrowing!.CustomerId, Is.EqualTo(1));
 	}
 
 	[Test]

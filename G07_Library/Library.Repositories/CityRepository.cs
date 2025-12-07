@@ -1,8 +1,11 @@
-﻿using Library.DTO.Shared;
+﻿using Microsoft.Data.SqlClient;
+using Library.DTO.Shared;
+using Library.Repositories.Interfaces;
+
 
 namespace Library.Repositories;
 
-public sealed class CityRepository : BaseRepository<CityDto>
+public sealed class CityRepository : BaseRepository<CityDto>, ICityRepository
 {
-    public CityRepository(string connectionString) : base(connectionString) { }
+    public CityRepository(UnitOfWork uow) : base(uow) { }
 }

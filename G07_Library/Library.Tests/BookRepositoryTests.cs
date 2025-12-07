@@ -1,17 +1,26 @@
 ﻿using Library.DTO.Books;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class BookRepositoryTests : ConfigurationManager
 {
-    private BookRepository _repository;
+    private UnitOfWork _uow = null!;
+    private IBookRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new BookRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Books;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]
@@ -124,7 +133,7 @@ internal class BookRepositoryTests : ConfigurationManager
 
         // Assert
         Assert.That(book, Is.Not.Null);
-        Assert.That(book.Title, Is.EqualTo("The Great Adventure"));
+        Assert.That(book!.Title, Is.EqualTo("The Great Adventure"));
     }
 
     [Test]

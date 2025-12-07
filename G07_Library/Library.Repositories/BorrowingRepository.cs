@@ -1,8 +1,10 @@
-﻿using Library.DTO.Borrowing;
+﻿using Microsoft.Data.SqlClient;
+using Library.DTO.Borrowing;
+using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class BorrowingRepository : BaseRepository<BorrowingDto>
+public sealed class BorrowingRepository : BaseRepository<BorrowingDto>, IBorrowingRepository
 {
-    public BorrowingRepository(string connectionString) : base(connectionString) { }
+    public BorrowingRepository(UnitOfWork uow) : base(uow) { }
 }

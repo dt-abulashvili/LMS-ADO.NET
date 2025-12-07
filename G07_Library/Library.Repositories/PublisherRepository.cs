@@ -1,8 +1,10 @@
-﻿using Library.DTO.Books;
+﻿using Microsoft.Data.SqlClient;
+using Library.DTO.Books;
+using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class PublisherRepository : BaseRepository<PublisherDto>
+public sealed class PublisherRepository : BaseRepository<PublisherDto>, IPublisherRepository
 {
-    public PublisherRepository(string connectionString) : base(connectionString) { }
+    public PublisherRepository(UnitOfWork uow) : base(uow) { }
 }

@@ -1,17 +1,26 @@
 ﻿using Library.DTO.Books;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class GenreRepositoryTests : ConfigurationManager
 {
-    private GenreRepository _repository;
+    private UnitOfWork _uow = null!;
+    private IGenreRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new GenreRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Genres;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]

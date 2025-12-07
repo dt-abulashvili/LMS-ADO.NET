@@ -1,17 +1,26 @@
 ﻿using Library.DTO.Shared;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class CityRepositoryTests : ConfigurationManager
 {
-    private CityRepository _repository;
+    private UnitOfWork _uow = null!;
+    private ICityRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new CityRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Cities;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]

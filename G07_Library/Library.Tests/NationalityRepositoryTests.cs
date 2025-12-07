@@ -1,17 +1,26 @@
 ﻿using Library.DTO.Shared;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class NationalityRepositoryTests : ConfigurationManager
 {
-    private NationalityRepository _repository;
+    private UnitOfWork _uow = null!;
+    private INationalityRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new NationalityRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Nationalities;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]

@@ -1,17 +1,26 @@
 ﻿using Library.DTO.People;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
-internal class AuthorRepositoryTests : ConfigurationManager
+internal class AuthorRepositoryTests
 {
-    private AuthorRepository _repository;
+    private UnitOfWork _uow = null!;
+    private IAuthorRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new AuthorRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Authors;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]
@@ -108,7 +117,7 @@ internal class AuthorRepositoryTests : ConfigurationManager
     }
 
     [Test]
-    public void Delete_ShouldNoDelete_NonExistendId()
+    public void Delete_ShouldNoDelete_NonExistentId()
     {
         // Act & Assert
         Assert.DoesNotThrow(() => _repository.Delete(999));
@@ -145,7 +154,7 @@ internal class AuthorRepositoryTests : ConfigurationManager
         // Assert
         Assert.That(authors, Is.Not.Empty);
         Assert.That(authors.Any(a => a.FirstName.Contains("John")));
-        Assert.That(authors.Any(a => a.LastName.Contains("Johnson")));
+        Assert.That(authors.Any(a => a.LastName!.Contains("Johnson")));
     }
 
     [Test]

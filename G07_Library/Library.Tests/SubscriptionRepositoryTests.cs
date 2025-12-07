@@ -1,16 +1,25 @@
 ﻿using Library.DTO.Borrowing;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 internal class SubscriptionRepositoryTests : ConfigurationManager
 {
-    private SubscriptionRepository _repository;
+    private UnitOfWork _uow = null!;
+    private ISubscriptionRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new SubscriptionRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Subscriptions;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]

@@ -1,35 +1,39 @@
-﻿using Library.DTO.Attributes;
-using Library.Extensions;
-using Microsoft.Data.SqlClient;
-using System.Data;
+﻿using System.Data;
 using System.Reflection;
+using Microsoft.Data.SqlClient;
+using Library.DTO.Attributes;
+using Library.Extensions;
+using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public abstract class BaseRepository<T> where T : class, new()
+public abstract class BaseRepository<T> : IBaseRepository<T>
+    where T : class, new()
 {
-    private readonly string _connectionString;
+    private readonly UnitOfWork _uow;
+    protected SqlConnection Connection => _uow.Connection;
+    protected SqlTransaction? Transaction => _uow.Transaction;
+
     private readonly string _entityName;
     private readonly string _entityNamePlural;
 
-    protected BaseRepository(string connectionString)
+    protected BaseRepository(UnitOfWork uow)
     {
-        ArgumentException.ThrowIfNullOrEmpty(connectionString, nameof(connectionString));
-        _connectionString = connectionString;
+        _uow = uow;
+
         _entityName = typeof(T).Name.Replace("Dto", string.Empty);
         _entityNamePlural = _entityName.ToPlural();
     }
 
     public T? GetById(object id)
     {
-        using SqlConnection connection = new(_connectionString);
-        using SqlCommand command = connection.CreateCommand();
+        using SqlCommand command = Connection.CreateCommand();
+        command.Transaction = Transaction;
 
         command.CommandText = $"usp_Get{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue($"@{_entityName}ID", id);
 
-        connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
 
         if (reader.Read())
@@ -42,14 +46,13 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public IEnumerable<T> Search(string text)
     {
-        using SqlConnection connection = new(_connectionString);
-        using SqlCommand command = connection.CreateCommand();
+        using SqlCommand command = Connection.CreateCommand();
+        command.Transaction = Transaction;
 
         command.CommandText = $"usp_Search{_entityNamePlural}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue("@SearchTerm", text);
 
-        connection.Open();
         using SqlDataReader reader = command.ExecuteReader();
 
         while (reader.Read())
@@ -60,8 +63,8 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public int Insert(T entity)
     {
-        using SqlConnection connection = new(_connectionString);
-        using SqlCommand command = connection.CreateCommand();
+        using SqlCommand command = Connection.CreateCommand();
+        command.Transaction = Transaction;
 
         command.CommandText = $"usp_Insert{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -86,7 +89,6 @@ public abstract class BaseRepository<T> where T : class, new()
         };
         command.Parameters.Add(idParam);
 
-        connection.Open();
         command.ExecuteNonQuery();
 
         return (int)idParam.Value;
@@ -94,8 +96,8 @@ public abstract class BaseRepository<T> where T : class, new()
 
     public void Update(T entity)
     {
-        using SqlConnection connection = new(_connectionString);
-        using SqlCommand command = connection.CreateCommand();
+        using SqlCommand command = Connection.CreateCommand();
+        command.Transaction = Transaction;
 
         command.CommandText = $"usp_Update{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -110,26 +112,24 @@ public abstract class BaseRepository<T> where T : class, new()
             command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
-        connection.Open();
         command.ExecuteNonQuery();
     }
 
     public void Delete(object id)
     {
-        using SqlConnection connection = new(_connectionString);
-        using SqlCommand command = connection.CreateCommand();
+        using SqlCommand command = Connection.CreateCommand();
+        command.Transaction = Transaction;
 
         command.CommandText = $"usp_Delete{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
         command.Parameters.AddWithValue($"@{_entityName}ID", id);
 
-        connection.Open();
         command.ExecuteNonQuery();
     }
 
     private static T CreateEntityFromReader(SqlDataReader reader)
     {
-        T entity = new T();
+        T entity = new();
         var properties = typeof(T).GetProperties();
 
         foreach (var property in properties)

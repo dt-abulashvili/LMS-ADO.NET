@@ -1,17 +1,26 @@
 ﻿using Library.DTO.Books;
 using Library.Repositories;
+using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
 internal class PublisherRepositoryTests : ConfigurationManager
 {
-    private PublisherRepository _repository;
+    private UnitOfWork _uow = null!;
+    private IPublisherRepository _repository = null!;
 
     [SetUp]
     public void Setup()
     {
-        _repository = new PublisherRepository(ConnectionString);
+        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        _repository = _uow.Publishers;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        _uow.Dispose();
     }
 
     [OneTimeSetUp]
@@ -40,12 +49,12 @@ internal class PublisherRepositoryTests : ConfigurationManager
         };
 
         // Act
-        int newPublisherid = _repository.Insert(publisher);
-        PublisherDto? insertedPublisher = _repository.GetById(newPublisherid);
+        int newPublisherId = _repository.Insert(publisher);
+        PublisherDto? insertedPublisher = _repository.GetById(newPublisherId);
 
         // Assert
-        Assert.That(newPublisherid, Is.GreaterThan(0));
-        Assert.That(newPublisherid, Is.EqualTo(insertedPublisher!.PublisherID));
+        Assert.That(newPublisherId, Is.GreaterThan(0));
+        Assert.That(newPublisherId, Is.EqualTo(insertedPublisher!.PublisherID));
         Assert.That(insertedPublisher.Name, Is.EqualTo(publisher.Name));
         Assert.That(insertedPublisher.Phone, Is.EqualTo(publisher.Phone));
         Assert.That(insertedPublisher.AddressLine1, Is.EqualTo(publisher.AddressLine1));
@@ -111,7 +120,7 @@ internal class PublisherRepositoryTests : ConfigurationManager
     }
 
     [Test]
-    public void Delete_ShouldNotDelete_NonExistendId()
+    public void Delete_ShouldNotDelete_NonExistentId()
     {
         // Act & Assert
         Assert.DoesNotThrow(() => _repository.Delete(999));
