@@ -1,19 +1,23 @@
-﻿namespace Library.Repositories.Interfaces;
+﻿using Microsoft.Data.SqlClient;
+
+namespace Library.Repositories.Interfaces;
 
 public interface IUnitOfWork : IDisposable
 {
-    IBookRepository Books { get; }
-    IAuthorRepository Authors { get; }
-    ICityRepository Cities { get; }
-    ICountryRepository Countries { get; }
-    ICustomerRepository Customers { get; }
-    IGenreRepository Genres { get; }
-    INationalityRepository Nationalities { get; }
-    IPublisherRepository Publishers { get; }
-    ISubscriptionRepository Subscriptions { get; }
-    IBorrowingRepository Borrowings { get; }
+    SqlConnection Connection { get; }
+    SqlTransaction? Transaction { get; }
 
     void BeginTransaction();
     void CommitTransaction();
     void RollbackTransaction();
+
+    IAuthorRepository Authors { get; }
+    IBookRepository Books { get; }
+    IGenreRepository Genres { get; }
+    ICustomerRepository Customers { get; }
+    ICityRepository Cities { get; }
+    INationalityRepository Nationalities { get; }
+    IPublisherRepository Publishers { get; }
+    ISubscriptionRepository Subscriptions { get; }
+    IBorrowingRepository Borrowings { get; }
 }

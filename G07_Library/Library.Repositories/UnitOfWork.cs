@@ -9,35 +9,52 @@ public class UnitOfWork : IUnitOfWork
     public SqlConnection Connection { get; }
     public SqlTransaction? Transaction { get; private set; }
 
+    private AuthorRepository? _authors;
+    private BookRepository? _books;
+    private GenreRepository? _genres;
+    private CustomerRepository? _customers;
+    private CityRepository? _cities;
+    private CountryRepository? _countries;
+    private NationalityRepository? _nationalities;
+    private PublisherRepository? _publishers;
+    private SubscriptionRepository? _subscriptions;
+    private BorrowingRepository? _borrowings;
+
     public UnitOfWork(string connectionString)
     {
         Connection = new SqlConnection(connectionString);
-        Connection.Open(); //todo: discuss this
-
-        Books = new BookRepository(this);
-        Authors = new AuthorRepository(this);
-        Cities = new CityRepository(this);
-        Countries = new CountryRepository(this);
-        Customers = new CustomerRepository(this);
-        Genres = new GenreRepository(this);
-        Nationalities = new NationalityRepository(this);
-        Publishers = new PublisherRepository(this);
-        Subscriptions = new SubscriptionRepository(this);
-        Borrowings = new BorrowingRepository(this);
+        Connection.Open(); //to do: discuss this
     }
 
-    public IBookRepository Books { get; }
-    public IAuthorRepository Authors { get; }
-    public ICityRepository Cities { get; }
-    public ICountryRepository Countries { get; }
-    public ICustomerRepository Customers { get; }
-    public IGenreRepository Genres { get; }
-    public INationalityRepository Nationalities { get; }
-    public IPublisherRepository Publishers { get; }
-    public ISubscriptionRepository Subscriptions { get; }
-    public IBorrowingRepository Borrowings { get; }
+    public IAuthorRepository Authors =>
+        _authors ??= new AuthorRepository(this);
 
-    //to do: research and implement lazy loading for repositories.
+    public IBookRepository Books =>
+        _books ??= new BookRepository(this);
+
+    public IGenreRepository Genres =>
+        _genres ??= new GenreRepository(this);
+
+    public ICustomerRepository Customers =>
+        _customers ??= new CustomerRepository(this);
+
+    public ICityRepository Cities =>
+        _cities ??= new CityRepository(this);
+
+    public ICountryRepository Countries =>
+        _countries ??= new CountryRepository(this);
+
+    public INationalityRepository Nationalities =>
+        _nationalities ??= new NationalityRepository(this);
+
+    public IPublisherRepository Publishers => 
+        _publishers ??= new PublisherRepository(this);
+
+    public ISubscriptionRepository Subscriptions => 
+        _subscriptions ??= new SubscriptionRepository(this);
+
+    public IBorrowingRepository Borrowings =>
+        _borrowings ??= new BorrowingRepository(this);
 
     public void BeginTransaction()
     {
