@@ -4,7 +4,7 @@ namespace Library.Tests;
 
 internal static class DatabaseHelper
 {
-    private const string ConnectionString = "Server=LAPTOP-4OJRG3M6\\SQLSERVER;Database=G07_Library_TEST;Integrated Security=True;TrustServerCertificate=True;";
+    private static readonly string ConnectionString = ConfigurationManager.ConnectionString;
 
     internal static void ClearDatabase()
     {
