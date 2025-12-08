@@ -7,28 +7,25 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public abstract class BaseRepository<T> : IBaseRepository<T>
+internal abstract class BaseRepository<T> : IBaseRepository<T>
     where T : class, new()
 {
-    private readonly UnitOfWork _uow;
-    protected SqlConnection Connection => _uow.Connection;
-    protected SqlTransaction? Transaction => _uow.Transaction;
-
     private readonly string _entityName;
     private readonly string _entityNamePlural;
+    private readonly SqlConnection _connection;
+    private SqlTransaction? _transaction = null; //todo: it's not supported yet
 
-    protected BaseRepository(UnitOfWork uow)
+    protected BaseRepository(SqlConnection connection)
     {
-        _uow = uow;
-
+        _connection = connection ?? throw new ArgumentNullException(nameof(connection));
         _entityName = typeof(T).Name.Replace("Dto", string.Empty);
         _entityNamePlural = _entityName.ToPlural();
     }
 
     public T? GetById(object id)
     {
-        using SqlCommand command = Connection.CreateCommand();
-        command.Transaction = Transaction;
+        using SqlCommand command = _connection.CreateCommand();
+        command.Transaction = _transaction;
 
         command.CommandText = $"usp_Get{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -46,8 +43,8 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
 
     public IEnumerable<T> Search(string text)
     {
-        using SqlCommand command = Connection.CreateCommand();
-        command.Transaction = Transaction;
+        using SqlCommand command = _connection.CreateCommand();
+        command.Transaction = _transaction;
 
         command.CommandText = $"usp_Search{_entityNamePlural}";
         command.CommandType = CommandType.StoredProcedure;
@@ -63,8 +60,8 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
 
     public int Insert(T entity)
     {
-        using SqlCommand command = Connection.CreateCommand();
-        command.Transaction = Transaction;
+        using SqlCommand command = _connection.CreateCommand();
+        command.Transaction = _transaction;
 
         command.CommandText = $"usp_Insert{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -78,7 +75,7 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
             var value = property.GetValue(entity) ?? DBNull.Value;
 
             if (value == null)
-                continue;
+                continue; //todo: check if this even happens
 
             command.Parameters.AddWithValue($"@{property.Name}", value);
         }
@@ -96,8 +93,8 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
 
     public void Update(T entity)
     {
-        using SqlCommand command = Connection.CreateCommand();
-        command.Transaction = Transaction;
+        using SqlCommand command = _connection.CreateCommand();
+        command.Transaction = _transaction;
 
         command.CommandText = $"usp_Update{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -117,8 +114,8 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
 
     public void Delete(object id)
     {
-        using SqlCommand command = Connection.CreateCommand();
-        command.Transaction = Transaction;
+        using SqlCommand command = _connection.CreateCommand();
+        command.Transaction = _transaction;
 
         command.CommandText = $"usp_Delete{_entityName}";
         command.CommandType = CommandType.StoredProcedure;
@@ -151,12 +148,9 @@ public abstract class BaseRepository<T> : IBaseRepository<T>
             }
 
             var rawValue = reader.GetValue(ordinal);
-
             var targetType = Nullable.GetUnderlyingType(property.PropertyType)
                              ?? property.PropertyType;
-
             var safeValue = Convert.ChangeType(rawValue, targetType);
-
             property.SetValue(entity, safeValue);
         }
 

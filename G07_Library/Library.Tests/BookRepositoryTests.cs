@@ -14,7 +14,7 @@ internal class BookRepositoryTests : ConfigurationManager
     public void Setup()
     {
         _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
-        _repository = _uow.Books;
+        _repository = _uow.BookRepository;
     }
 
     [TearDown]

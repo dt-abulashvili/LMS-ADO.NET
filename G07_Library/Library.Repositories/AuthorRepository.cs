@@ -4,7 +4,7 @@ using Microsoft.Data.SqlClient;
 
 namespace Library.Repositories;
 
-public sealed class AuthorRepository : BaseRepository<AuthorDto>, IAuthorRepository 
+internal sealed class AuthorRepository : BaseRepository<AuthorDto>, IAuthorRepository 
 {
-    public AuthorRepository(UnitOfWork uow) : base(uow) { }
+    public AuthorRepository(SqlConnection connection) : base(connection) { }
 }

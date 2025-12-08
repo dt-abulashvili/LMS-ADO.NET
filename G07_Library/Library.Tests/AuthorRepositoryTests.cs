@@ -14,7 +14,7 @@ internal class AuthorRepositoryTests
     public void Setup()
     {
         _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
-        _repository = _uow.Authors;
+        _repository = _uow.AuthorRepository;
     }
 
     [TearDown]

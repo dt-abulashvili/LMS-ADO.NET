@@ -4,15 +4,12 @@ namespace Library.Repositories.Interfaces;
 
 public interface IUnitOfWork : IDisposable
 {
-    SqlConnection Connection { get; }
-    SqlTransaction? Transaction { get; }
-
     void BeginTransaction();
     void CommitTransaction();
     void RollbackTransaction();
 
-    IAuthorRepository Authors { get; }
-    IBookRepository Books { get; }
+    IAuthorRepository AuthorRepository { get; }
+    IBookRepository BookRepository { get; }
     IGenreRepository Genres { get; }
     ICustomerRepository Customers { get; }
     ICityRepository Cities { get; }

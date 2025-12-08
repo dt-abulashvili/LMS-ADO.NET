@@ -6,11 +6,11 @@ namespace Library.Repositories;
 
 public class UnitOfWork : IUnitOfWork
 {
-    public SqlConnection Connection { get; }
-    public SqlTransaction? Transaction { get; private set; }
+    private readonly SqlConnection _connection;
+    private SqlTransaction? _transaction;
 
-    private AuthorRepository? _authors;
-    private BookRepository? _books;
+    private IAuthorRepository? _authorRepository;
+    private readonly Lazy<IBookRepository> _bookRepository;
     private GenreRepository? _genres;
     private CustomerRepository? _customers;
     private CityRepository? _cities;
@@ -20,17 +20,16 @@ public class UnitOfWork : IUnitOfWork
     private SubscriptionRepository? _subscriptions;
     private BorrowingRepository? _borrowings;
 
-    public UnitOfWork(string connectionString)
+    public UnitOfWork(SqlConnection connection)
     {
-        Connection = new SqlConnection(connectionString);
-        Connection.Open(); //to do: discuss this
+        _connection = connection;
+        _bookRepository = new Lazy<IBookRepository>(() => new BookRepository(_connection));
     }
 
-    public IAuthorRepository Authors =>
-        _authors ??= new AuthorRepository(this);
+    public IAuthorRepository AuthorRepository =>
+        _authorRepository ??= new AuthorRepository(_connection);
 
-    public IBookRepository Books =>
-        _books ??= new BookRepository(this);
+    public IBookRepository BookRepository => _bookRepository.Value;
 
     public IGenreRepository Genres =>
         _genres ??= new GenreRepository(this);
@@ -56,28 +55,40 @@ public class UnitOfWork : IUnitOfWork
     public IBorrowingRepository Borrowings =>
         _borrowings ??= new BorrowingRepository(this);
 
+    public void OpenConnection()
+    {
+        if (_connection.State != ConnectionState.Open)
+            _connection.Open();
+    }
+
+    public void CloseConnection()
+    {
+        if (_connection.State != ConnectionState.Closed)
+            _connection.Close();
+    }
+
     public void BeginTransaction()
     {
-        Transaction = Connection.BeginTransaction();
+        _transaction = _connection.BeginTransaction();
     }
 
     public void CommitTransaction()
     {
-        Transaction?.Commit();
-        Transaction = null;
+        _transaction?.Commit();
+        _transaction = null;
     }
 
     public void RollbackTransaction()
     {
-        Transaction?.Rollback();
-        Transaction = null;
+        _transaction?.Rollback();
+        _transaction = null;
     }
 
     public void Dispose()
     {
-        Transaction?.Dispose();
-        if (Connection.State != ConnectionState.Closed)
-            Connection.Close();
-        Connection.Dispose();
+        _transaction?.Dispose();
+        if (_connection.State != ConnectionState.Closed)
+            _connection.Close();
+        _connection.Dispose();
     }
 }
