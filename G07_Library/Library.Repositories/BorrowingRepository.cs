@@ -4,7 +4,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class BorrowingRepository : BaseRepository<BorrowingDto>, IBorrowingRepository
+internal sealed class BorrowingRepository : BaseRepository<BorrowingDto>, IBorrowingRepository
 {
-    public BorrowingRepository(UnitOfWork uow) : base(uow) { }
+    public BorrowingRepository(SqlConnection connection) : base(connection) { }
 }

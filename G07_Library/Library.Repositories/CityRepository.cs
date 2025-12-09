@@ -5,7 +5,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class CityRepository : BaseRepository<CityDto>, ICityRepository
+internal sealed class CityRepository : BaseRepository<CityDto>, ICityRepository
 {
-    public CityRepository(UnitOfWork uow) : base(uow) { }
+    public CityRepository(SqlConnection connection) : base(connection) { }
 }

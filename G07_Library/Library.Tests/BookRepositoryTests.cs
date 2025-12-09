@@ -13,8 +13,10 @@ internal class BookRepositoryTests : ConfigurationManager
     [SetUp]
     public void Setup()
     {
-        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
+        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
+        _uow = new UnitOfWork(connection);
         _repository = _uow.BookRepository;
+        _uow.OpenConnection();
     }
 
     [TearDown]

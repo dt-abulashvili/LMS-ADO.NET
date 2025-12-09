@@ -4,7 +4,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class SubscriptionRepository : BaseRepository<SubscriptionDto>, ISubscriptionRepository
+internal sealed class SubscriptionRepository : BaseRepository<SubscriptionDto>, ISubscriptionRepository
 {
-    public SubscriptionRepository(UnitOfWork uow) : base(uow) { }
+    public SubscriptionRepository(SqlConnection connection) : base(connection) { }
 }

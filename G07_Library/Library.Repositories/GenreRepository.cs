@@ -5,7 +5,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class GenreRepository : BaseRepository<GenreDto>, IGenreRepository
+internal sealed class GenreRepository : BaseRepository<GenreDto>, IGenreRepository
 {
-    public GenreRepository(UnitOfWork uow) : base(uow) { }
+    public GenreRepository(SqlConnection connection) : base(connection) { }
 }

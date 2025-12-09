@@ -4,7 +4,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class CustomerRepository : BaseRepository<CustomerDto>, ICustomerRepository
+internal sealed class CustomerRepository : BaseRepository<CustomerDto>, ICustomerRepository
 {
-    public CustomerRepository(UnitOfWork uow) : base(uow) { }
+    public CustomerRepository(SqlConnection connection) : base(connection) { }
 }

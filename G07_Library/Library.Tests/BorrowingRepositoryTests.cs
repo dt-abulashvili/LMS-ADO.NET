@@ -13,8 +13,10 @@ internal class BorrowingRepositoryTests : ConfigurationManager
     [SetUp]
     public void Setup()
     {
-        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
-        _repository = _uow.Borrowings;
+        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
+        _uow = new UnitOfWork(connection);
+        _repository = _uow.BorrowingRepository;
+        _uow.OpenConnection();
     }
 
     [TearDown]

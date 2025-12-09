@@ -5,7 +5,7 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Repositories;
 
-public sealed class CountryRepository : BaseRepository<CountryDto>, ICountryRepository
+internal sealed class CountryRepository : BaseRepository<CountryDto>, ICountryRepository
 {
-    public CountryRepository(UnitOfWork uow) : base(uow) { }
+    public CountryRepository(SqlConnection connection) : base(connection) { }
 }

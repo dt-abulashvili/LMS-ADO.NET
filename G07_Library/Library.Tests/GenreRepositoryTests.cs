@@ -13,8 +13,10 @@ internal class GenreRepositoryTests : ConfigurationManager
     [SetUp]
     public void Setup()
     {
-        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
-        _repository = _uow.Genres;
+        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
+        _uow = new UnitOfWork(connection);
+        _repository = _uow.GenreRepository;
+        _uow.OpenConnection();
     }
 
     [TearDown]

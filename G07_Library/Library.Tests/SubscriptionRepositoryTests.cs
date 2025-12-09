@@ -12,8 +12,10 @@ internal class SubscriptionRepositoryTests : ConfigurationManager
     [SetUp]
     public void Setup()
     {
-        _uow = new UnitOfWork(ConfigurationManager.ConnectionString);
-        _repository = _uow.Subscriptions;
+        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
+        _uow = new UnitOfWork(connection);
+        _repository = _uow.SubscriptionRepository;
+        _uow.OpenConnection();
     }
 
     [TearDown]

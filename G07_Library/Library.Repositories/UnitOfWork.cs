@@ -9,51 +9,52 @@ public class UnitOfWork : IUnitOfWork
     private readonly SqlConnection _connection;
     private SqlTransaction? _transaction;
 
-    private IAuthorRepository? _authorRepository;
+    private readonly Lazy<IAuthorRepository> _authorRepository;
     private readonly Lazy<IBookRepository> _bookRepository;
-    private GenreRepository? _genres;
-    private CustomerRepository? _customers;
-    private CityRepository? _cities;
-    private CountryRepository? _countries;
-    private NationalityRepository? _nationalities;
-    private PublisherRepository? _publishers;
-    private SubscriptionRepository? _subscriptions;
-    private BorrowingRepository? _borrowings;
+    private readonly Lazy<IGenreRepository> _genreRepository;
+    private readonly Lazy<ICustomerRepository> _customerRepository;
+    private readonly Lazy<ICityRepository> _cityRepository;
+    private readonly Lazy<ICountryRepository> _countryRepository;
+    private readonly Lazy<INationalityRepository> _nationalityRepository;
+    private readonly Lazy<IPublisherRepository> _publisherRepository;
+    private readonly Lazy<ISubscriptionRepository> _subscriptionRepository;
+    private readonly Lazy<IBorrowingRepository> _borrowingRepository;
 
     public UnitOfWork(SqlConnection connection)
     {
         _connection = connection;
+
+        _authorRepository = new Lazy<IAuthorRepository>(() => new AuthorRepository(_connection));
         _bookRepository = new Lazy<IBookRepository>(() => new BookRepository(_connection));
+        _genreRepository = new Lazy<IGenreRepository>(() => new GenreRepository(_connection));
+        _customerRepository = new Lazy<ICustomerRepository>(() => new CustomerRepository(_connection));
+        _cityRepository = new Lazy<ICityRepository>(() => new CityRepository(_connection));
+        _countryRepository = new Lazy<ICountryRepository>(() => new CountryRepository(_connection));
+        _nationalityRepository = new Lazy<INationalityRepository>(() => new NationalityRepository(_connection));
+        _publisherRepository = new Lazy<IPublisherRepository>(() => new PublisherRepository(_connection));
+        _subscriptionRepository = new Lazy<ISubscriptionRepository>(() => new SubscriptionRepository(_connection));
+        _borrowingRepository = new Lazy<IBorrowingRepository>(() => new BorrowingRepository(_connection));
     }
 
-    public IAuthorRepository AuthorRepository =>
-        _authorRepository ??= new AuthorRepository(_connection);
+    public IAuthorRepository AuthorRepository => _authorRepository.Value;
 
     public IBookRepository BookRepository => _bookRepository.Value;
 
-    public IGenreRepository Genres =>
-        _genres ??= new GenreRepository(this);
+    public IGenreRepository GenreRepository => _genreRepository.Value;
 
-    public ICustomerRepository Customers =>
-        _customers ??= new CustomerRepository(this);
+    public ICustomerRepository CustomerRepository => _customerRepository.Value;
 
-    public ICityRepository Cities =>
-        _cities ??= new CityRepository(this);
+    public ICityRepository CityRepository => _cityRepository.Value;
 
-    public ICountryRepository Countries =>
-        _countries ??= new CountryRepository(this);
+    public ICountryRepository CountryRepository => _countryRepository.Value;
 
-    public INationalityRepository Nationalities =>
-        _nationalities ??= new NationalityRepository(this);
+    public INationalityRepository NationalityRepository => _nationalityRepository.Value;
 
-    public IPublisherRepository Publishers => 
-        _publishers ??= new PublisherRepository(this);
+    public IPublisherRepository PublisherRepository => _publisherRepository.Value;
 
-    public ISubscriptionRepository Subscriptions => 
-        _subscriptions ??= new SubscriptionRepository(this);
+    public ISubscriptionRepository SubscriptionRepository => _subscriptionRepository.Value;
 
-    public IBorrowingRepository Borrowings =>
-        _borrowings ??= new BorrowingRepository(this);
+    public IBorrowingRepository BorrowingRepository => _borrowingRepository.Value;
 
     public void OpenConnection()
     {

@@ -10,11 +10,12 @@ public interface IUnitOfWork : IDisposable
 
     IAuthorRepository AuthorRepository { get; }
     IBookRepository BookRepository { get; }
-    IGenreRepository Genres { get; }
-    ICustomerRepository Customers { get; }
-    ICityRepository Cities { get; }
-    INationalityRepository Nationalities { get; }
-    IPublisherRepository Publishers { get; }
-    ISubscriptionRepository Subscriptions { get; }
-    IBorrowingRepository Borrowings { get; }
+    IGenreRepository GenreRepository { get; }
+    ICustomerRepository CustomerRepository { get; }
+    ICityRepository CityRepository { get; }
+    ICountryRepository CountryRepository { get; }
+    INationalityRepository NationalityRepository { get; }
+    IPublisherRepository PublisherRepository { get; }
+    ISubscriptionRepository SubscriptionRepository { get; }
+    IBorrowingRepository BorrowingRepository { get; }
 }
