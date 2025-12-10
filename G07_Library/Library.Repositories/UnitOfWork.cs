@@ -36,6 +36,31 @@ public class UnitOfWork : IUnitOfWork
         _borrowingRepository = new Lazy<IBorrowingRepository>(() => new BorrowingRepository(_connection));
     }
 
+    //using Activator to create repositories
+
+    //public UnitOfWork(SqlConnection connection)
+    //{
+    //    _connection = connection;
+
+    //    _authorRepository = CreateRepository<IAuthorRepository, AuthorRepository>();
+    //    _bookRepository = CreateRepository<IBookRepository, BookRepository>();
+    //    _genreRepository = CreateRepository<IGenreRepository, GenreRepository>();
+    //    _customerRepository = CreateRepository<ICustomerRepository, CustomerRepository>();
+    //    _cityRepository = CreateRepository<ICityRepository, CityRepository>();
+    //    _countryRepository = CreateRepository<ICountryRepository, CountryRepository>();
+    //    _nationalityRepository = CreateRepository<INationalityRepository, NationalityRepository>();
+    //    _publisherRepository = CreateRepository<IPublisherRepository, PublisherRepository>();
+    //    _subscriptionRepository = CreateRepository<ISubscriptionRepository, SubscriptionRepository>();
+    //    _borrowingRepository = CreateRepository<IBorrowingRepository, BorrowingRepository>();
+    //}
+
+    //private Lazy<TInterface> CreateRepository<TInterface, TImplementation>()
+    //    where TImplementation : class, TInterface
+    //{
+    //    return new Lazy<TInterface>(() =>
+    //        (TInterface)Activator.CreateInstance(typeof(TImplementation), _connection)!);
+    //}
+
     public IAuthorRepository AuthorRepository => _authorRepository.Value;
 
     public IBookRepository BookRepository => _bookRepository.Value;

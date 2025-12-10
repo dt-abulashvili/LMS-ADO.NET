@@ -73,10 +73,6 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
         foreach (var property in properties)
         {
             var value = property.GetValue(entity) ?? DBNull.Value;
-
-            if (value == null)
-                continue; //todo: check if this even happens
-
             command.Parameters.AddWithValue($"@{property.Name}", value);
         }
 
