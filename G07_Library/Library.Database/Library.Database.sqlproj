@@ -152,4 +152,8 @@
     <Build Include="dbo\Stored Procedures\usp_GetGenresForBook.sql" />
     <Build Include="dbo\Stored Procedures\usp_GetBooksForBorrowing.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="DEV.publish.xml" />
+    <None Include="TEST.publish.xml" />
+  </ItemGroup>
 </Project>

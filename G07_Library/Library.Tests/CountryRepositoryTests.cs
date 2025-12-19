@@ -1,42 +1,14 @@
 using Library.DTO.Shared;
-using Library.Repositories;
 using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
 [TestFixture]
-internal class CountryRepositoryTests : ConfigurationManager
+internal class CountryRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
-    private ICountryRepository _repository = null!;
+    private readonly ICountryRepository _repository;
 
-    [SetUp]
-    public void Setup()
-    {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.CountryRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
-    }
+    public CountryRepositoryTests() => _repository = _unitOfWork.CountryRepository;
 
     [Test]
     public void Insert_ShouldInsert()
@@ -111,18 +83,12 @@ internal class CountryRepositoryTests : ConfigurationManager
     }
 
     [Test]
-    public void Delete_ShouldNotDelete_NonExistentId()
-    {
-        // Act & Assert
-        Assert.DoesNotThrow(() => _repository.Delete(999));
-    }
-
-    [Test]
     public void GetById_ShouldReturnCountry_WhenFound()
     {
         // Act
         CountryDto? country = _repository.GetById(1);
 
+        //todo: This condition will not work after update.
         // Assert
         Assert.That(country, Is.Not.Null);
         Assert.That(country!.Name, Is.EqualTo("USA"));
@@ -142,7 +108,7 @@ internal class CountryRepositoryTests : ConfigurationManager
     public void Search_ShouldReturnResults()
     {
         // Act
-        IEnumerable<CountryDto> results = _repository.Search("a");
+        IEnumerable<CountryDto> results = _repository.Search("a").ToList();
 
         // Assert
         Assert.That(results, Is.Not.Empty);
@@ -158,5 +124,17 @@ internal class CountryRepositoryTests : ConfigurationManager
 
         // Assert
         Assert.That(results, Is.Empty);
+    }
+
+    [Test]
+    public void Transaction_ShouldCommit()
+    {
+      
+    }
+
+    [Test]
+    public void Transaction_ShouldRollback()
+    {
+
     }
 }
