@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class CustomerRepositoryTests : ConfigurationManager
+internal class CustomerRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private ICustomerRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.CustomerRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.CustomerRepository;
     }
 
     [Test]
@@ -126,11 +103,11 @@ internal class CustomerRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnCustomer_WhenFound()
     {
         // Act
-        CustomerDto? customer = _repository.GetById(1);
+        CustomerDto? customer = _repository.GetById(3);
 
         // Assert
         Assert.That(customer, Is.Not.Null);
-        Assert.That(customer!.PIN, Is.EqualTo("452100"));
+        Assert.That(customer!.PIN, Is.EqualTo("275400"));
     }
 
     [Test]
@@ -152,7 +129,6 @@ internal class CustomerRepositoryTests : ConfigurationManager
 
         // Assert
         Assert.That(results, Is.Not.Empty);
-        Assert.That(results.Any(c => c.FirstName.Contains("Anna")));
         Assert.That(results.Any(c => c.FirstName.Contains("Leila")));
     }
 

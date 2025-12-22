@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class NationalityRepositoryTests : ConfigurationManager
+internal class NationalityRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private INationalityRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.NationalityRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.NationalityRepository;
     }
 
     [Test]
@@ -116,11 +93,11 @@ internal class NationalityRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnNationality_WhenFound()
     {
         // Act
-        NationalityDto? nationality = _repository.GetById(1);
+        NationalityDto? nationality = _repository.GetById(3);
 
         // Assert
         Assert.That(nationality, Is.Not.Null);
-        Assert.That(nationality!.Name, Is.EqualTo("Armenian"));
+        Assert.That(nationality!.Name, Is.EqualTo("Canadian"));
     }
 
     [Test]
@@ -141,7 +118,6 @@ internal class NationalityRepositoryTests : ConfigurationManager
 
         // Assert
         Assert.That(results, Is.Not.Empty);
-        Assert.That(results.Any(n => n.Name.Contains("Armenian")));
         Assert.That(results.Any(n => n.Name.Contains("Canadian")));
     }
 

@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class CityRepositoryTests : ConfigurationManager
+internal class CityRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private ICityRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.CityRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.CityRepository;
     }
 
     [Test]
@@ -121,11 +98,11 @@ internal class CityRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnCity_WhenFound()
     {
         // Act
-        CityDto? city = _repository.GetById(1);
+        CityDto? city = _repository.GetById(3);
 
         // Assert
         Assert.That(city, Is.Not.Null);
-        Assert.That(city!.Name, Is.EqualTo("Yerevan"));
+        Assert.That(city!.Name, Is.EqualTo("Toronto"));
     }
 
     [Test]
@@ -143,11 +120,11 @@ internal class CityRepositoryTests : ConfigurationManager
     public void Search_ShouldReturnResults()
     {
         // Act
-        IEnumerable<CityDto> results = _repository.Search("a");
+        IEnumerable<CityDto> results = _repository.Search("t");
 
         // Assert
         Assert.That(results, Is.Not.Empty);
-        Assert.That(results.Any(c => c.Name.Contains("Yerevan")));
+        Assert.That(results.Any(c => c.Name.Contains("Toronto")));
     }
 
     [Test]

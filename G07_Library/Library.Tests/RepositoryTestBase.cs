@@ -4,17 +4,15 @@ namespace Library.Tests;
 
 internal abstract class RepositoryTestBase
 {
-    protected readonly UnitOfWork _unitOfWork;
-
-    public RepositoryTestBase()
-    {
-        _unitOfWork = new UnitOfWork(new SqlConnection(ConfigurationManager.ConnectionString));
-    }
+    protected UnitOfWork _unitOfWork;
 
     [SetUp]
     public void Setup()
     {
+        _unitOfWork = new UnitOfWork(new SqlConnection(ConfigurationManager.ConnectionString));
+
         _unitOfWork.OpenConnection();
+        _unitOfWork.BeginTransaction();
     }
 
     [TearDown]

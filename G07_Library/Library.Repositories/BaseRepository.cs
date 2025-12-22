@@ -13,11 +13,14 @@ internal abstract class BaseRepository<T> : IBaseRepository<T>
     private readonly string _entityName;
     private readonly string _entityNamePlural;
     private readonly SqlConnection _connection;
-    private SqlTransaction? _transaction = null; //todo: it's not supported yet
+    private readonly Func<SqlTransaction?> _getTransaction; //todo: it's not supported yet
+    protected SqlTransaction? _transaction => _getTransaction();
 
-    protected BaseRepository(SqlConnection connection)
+    protected BaseRepository(SqlConnection connection, Func<SqlTransaction?> getTransaction)
     {
         _connection = connection ?? throw new ArgumentNullException(nameof(connection));
+        _getTransaction = getTransaction ?? throw new ArgumentNullException(nameof(getTransaction));
+
         _entityName = typeof(T).Name.Replace("Dto", string.Empty);
         _entityNamePlural = _entityName.ToPlural();
     }

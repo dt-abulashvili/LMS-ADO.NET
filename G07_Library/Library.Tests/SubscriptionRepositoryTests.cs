@@ -4,37 +4,14 @@ using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
 
-internal class SubscriptionRepositoryTests : ConfigurationManager
+internal class SubscriptionRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private ISubscriptionRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.SubscriptionRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.SubscriptionRepository;
     }
 
     [Test]
@@ -124,11 +101,11 @@ internal class SubscriptionRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnSubscription_WhenFound()
     {
         // Act 
-        SubscriptionDto? subscription = _repository.GetById(1);
+        SubscriptionDto? subscription = _repository.GetById(3);
 
         // Assert
         Assert.That(subscription, Is.Not.Null);
-        Assert.That(subscription!.SubscriptionID, Is.EqualTo(1));
+        Assert.That(subscription!.SubscriptionID, Is.EqualTo(3));
     }
 
     [Test]

@@ -7,5 +7,5 @@ namespace Library.Repositories;
 
 internal sealed class CountryRepository : BaseRepository<CountryDto>, ICountryRepository
 {
-    public CountryRepository(SqlConnection connection) : base(connection) { }
+    public CountryRepository(SqlConnection connection, Func<SqlTransaction?> transaction) : base(connection, transaction) { }
 }

@@ -6,5 +6,5 @@ namespace Library.Repositories;
 
 internal sealed class NationalityRepository : BaseRepository<NationalityDto>, INationalityRepository
 {
-    public NationalityRepository(SqlConnection connection) : base(connection) { }
+    public NationalityRepository(SqlConnection connection, Func<SqlTransaction?> transaction) : base(connection, transaction) { }
 }

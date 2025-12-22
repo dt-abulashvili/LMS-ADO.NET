@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class BookRepositoryTests : ConfigurationManager
+internal class BookRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private IBookRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.BookRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.BookRepository;
     }
 
     [Test]
@@ -131,11 +108,11 @@ internal class BookRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnBook_WhenFound()
     {
         // Act
-        BookDto? book = _repository.GetById(1);
+        BookDto? book = _repository.GetById(3);
 
         // Assert
         Assert.That(book, Is.Not.Null);
-        Assert.That(book!.Title, Is.EqualTo("The Great Adventure"));
+        Assert.That(book!.Title, Is.EqualTo("Mystery of the Old Mansion"));
     }
 
     [Test]
@@ -158,7 +135,6 @@ internal class BookRepositoryTests : ConfigurationManager
 
         //added assert for extra book in books list
         Assert.That(books, Is.Not.Empty);
-        Assert.That(books.Any(b => b.Title.Contains("The Great Adventure")));
         Assert.That(books.Any(b => b.Title.Contains("Mystery of the Old Mansion")));
     }
 

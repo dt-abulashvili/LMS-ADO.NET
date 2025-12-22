@@ -7,5 +7,5 @@ namespace Library.Repositories;
 
 internal sealed class GenreRepository : BaseRepository<GenreDto>, IGenreRepository
 {
-    public GenreRepository(SqlConnection connection) : base(connection) { }
+    public GenreRepository(SqlConnection connection, Func<SqlTransaction?> transaction) : base(connection, transaction) { }
 }

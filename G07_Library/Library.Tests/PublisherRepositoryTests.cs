@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class PublisherRepositoryTests : ConfigurationManager
+internal class PublisherRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private IPublisherRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.PublisherRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.PublisherRepository;
     }
 
     [Test]
@@ -132,11 +109,11 @@ internal class PublisherRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnAuthor_WhenFound()
     {
         // Act
-        PublisherDto? publisher = _repository.GetById(1);
+        PublisherDto? publisher = _repository.GetById(3);
 
         // Assert
         Assert.That(publisher, Is.Not.Null);
-        Assert.That(publisher!.PublisherID, Is.EqualTo(1));
+        Assert.That(publisher!.PublisherID, Is.EqualTo(3));
     }
 
     [Test]

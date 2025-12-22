@@ -5,37 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class GenreRepositoryTests : ConfigurationManager
+internal class GenreRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private IGenreRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.GenreRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.GenreRepository;
     }
 
     [Test]
@@ -122,11 +99,11 @@ internal class GenreRepositoryTests : ConfigurationManager
     public void GetById_ShouldReturnGenre_WhenFound()
     {
         // Act
-        GenreDto? genre = _repository.GetById(1);
+        GenreDto? genre = _repository.GetById(3);
 
         // Assert
         Assert.That(genre, Is.Not.Null);
-        Assert.That(genre!.GenreID, Is.EqualTo(1));
+        Assert.That(genre!.GenreID, Is.EqualTo(3));
     }
 
     [Test]
@@ -142,11 +119,11 @@ internal class GenreRepositoryTests : ConfigurationManager
     public void Search_ShouldReturnResults()
     {
         // Act
-        IEnumerable<GenreDto> results = _repository.Search("F");
+        IEnumerable<GenreDto> results = _repository.Search("y");
 
         // Assert
         Assert.That(results, Is.Not.Empty);
-        Assert.That(results.Any(c => c.Name.Contains("Fiction")));
+        Assert.That(results.Any(c => c.Name.Contains("Mystery")));
     }
 
     [Test]

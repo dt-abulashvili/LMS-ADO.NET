@@ -6,5 +6,5 @@ namespace Library.Repositories;
 
 internal sealed class PublisherRepository : BaseRepository<PublisherDto>, IPublisherRepository
 {
-    public PublisherRepository(SqlConnection connection) : base(connection) { }
+    public PublisherRepository(SqlConnection connection, Func<SqlTransaction?> transaction) : base(connection, transaction) { }
 }

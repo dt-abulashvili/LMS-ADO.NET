@@ -25,16 +25,16 @@ public class UnitOfWork : IUnitOfWork
         ArgumentNullException.ThrowIfNull(connection, nameof(connection));
         _connection = connection;
 
-        _authorRepository = new Lazy<IAuthorRepository>(() => new AuthorRepository(_connection));
-        _bookRepository = new Lazy<IBookRepository>(() => new BookRepository(_connection));
-        _genreRepository = new Lazy<IGenreRepository>(() => new GenreRepository(_connection));
-        _customerRepository = new Lazy<ICustomerRepository>(() => new CustomerRepository(_connection));
-        _cityRepository = new Lazy<ICityRepository>(() => new CityRepository(_connection));
-        _countryRepository = new Lazy<ICountryRepository>(() => new CountryRepository(_connection));
-        _nationalityRepository = new Lazy<INationalityRepository>(() => new NationalityRepository(_connection));
-        _publisherRepository = new Lazy<IPublisherRepository>(() => new PublisherRepository(_connection));
-        _subscriptionRepository = new Lazy<ISubscriptionRepository>(() => new SubscriptionRepository(_connection));
-        _borrowingRepository = new Lazy<IBorrowingRepository>(() => new BorrowingRepository(_connection));
+        _authorRepository = new Lazy<IAuthorRepository>(() => new AuthorRepository(_connection, () => _transaction));
+        _bookRepository = new Lazy<IBookRepository>(() => new BookRepository(_connection, () => _transaction));
+        _genreRepository = new Lazy<IGenreRepository>(() => new GenreRepository(_connection, () => _transaction));
+        _customerRepository = new Lazy<ICustomerRepository>(() => new CustomerRepository(_connection, () => _transaction));
+        _cityRepository = new Lazy<ICityRepository>(() => new CityRepository(_connection, () => _transaction));
+        _countryRepository = new Lazy<ICountryRepository>(() => new CountryRepository(_connection, () => _transaction));
+        _nationalityRepository = new Lazy<INationalityRepository>(() => new NationalityRepository(_connection, () => _transaction));
+        _publisherRepository = new Lazy<IPublisherRepository>(() => new PublisherRepository(_connection, () => _transaction));
+        _subscriptionRepository = new Lazy<ISubscriptionRepository>(() => new SubscriptionRepository(_connection, () => _transaction));
+        _borrowingRepository = new Lazy<IBorrowingRepository>(() => new BorrowingRepository(_connection, () => _transaction));
     }
 
     public IAuthorRepository AuthorRepository => _authorRepository.Value;

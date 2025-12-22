@@ -5,39 +5,17 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class BorrowingRepositoryTests : ConfigurationManager
+internal class BorrowingRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private IBorrowingRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.BorrowingRepository;
-        _uow.OpenConnection();
+        _repository = _unitOfWork.BorrowingRepository;
     }
 
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-    [OneTimeSetUp]
-	public void OneTimeSetUp()
-	{
-		DatabaseHelper.ClearDatabase();
-		DatabaseHelper.SeedDatabase();
-	}
-
-	[OneTimeTearDown]
-	public void OneTimeTearDown()
-	{
-		DatabaseHelper.ClearDatabase();
-	}
-
-	[Test]
+    [Test]
 	public void Insert_ShouldInsert()
 	{
 		BorrowingDto borrowing = new()
@@ -125,11 +103,11 @@ internal class BorrowingRepositoryTests : ConfigurationManager
 	public void GetById_ShouldReturnBorrowing_WhenFound()
 	{
 		// Act
-		BorrowingDto? borrowing = _repository.GetById(1);
+		BorrowingDto? borrowing = _repository.GetById(3);
 
 		// Assert
 		Assert.That(borrowing, Is.Not.Null);
-		Assert.That(borrowing!.CustomerId, Is.EqualTo(1));
+		Assert.That(borrowing!.CustomerId, Is.EqualTo(3));
 	}
 
 	[Test]

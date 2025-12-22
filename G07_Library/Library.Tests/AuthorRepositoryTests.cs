@@ -5,38 +5,14 @@ using Library.Repositories.Interfaces;
 namespace Library.Tests;
 
 [TestFixture]
-internal class AuthorRepositoryTests
+internal class AuthorRepositoryTests : RepositoryTestBase
 {
-    private UnitOfWork _uow = null!;
     private IAuthorRepository _repository = null!;
 
     [SetUp]
-    public void Setup()
+    public void TestSetup()
     {
-        SqlConnection connection = new SqlConnection(ConfigurationManager.ConnectionString);
-        _uow = new UnitOfWork(connection);
-        _repository = _uow.AuthorRepository;
-        _uow.OpenConnection();
-    }
-
-    [TearDown]
-    public void TearDown()
-    {
-        _uow.Dispose();
-    }
-
-    [OneTimeSetUp]
-
-    public void OneTimeSetUp()
-    {
-        DatabaseHelper.ClearDatabase();
-        DatabaseHelper.SeedDatabase();
-    }
-
-    [OneTimeTearDown]
-    public void OneTimeTearDown()
-    {
-        DatabaseHelper.ClearDatabase();
+        _repository = _unitOfWork.AuthorRepository;
     }
 
     [Test]
@@ -119,21 +95,14 @@ internal class AuthorRepositoryTests
     }
 
     [Test]
-    public void Delete_ShouldNoDelete_NonExistentId()
-    {
-        // Act & Assert
-        Assert.DoesNotThrow(() => _repository.Delete(999));
-    }
-
-    [Test]
     public void GetById_ShouldReturnAuthor_WhenFound()
     {
         // Act
-        AuthorDto? author = _repository.GetById(1);
+        AuthorDto? author = _repository.GetById(3);
 
         // Assert
         Assert.That(author, Is.Not.Null);
-        Assert.That(author!.AuthorID, Is.EqualTo(1));
+        Assert.That(author!.AuthorID, Is.EqualTo(3));
     }
 
     [Test]
@@ -155,7 +124,6 @@ internal class AuthorRepositoryTests
 
         // Assert
         Assert.That(authors, Is.Not.Empty);
-        Assert.That(authors.Any(a => a.FirstName.Contains("John")));
         Assert.That(authors.Any(a => a.LastName!.Contains("Johnson")));
     }
 

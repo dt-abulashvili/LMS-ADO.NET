@@ -6,5 +6,5 @@ namespace Library.Repositories;
 
 internal sealed class CustomerRepository : BaseRepository<CustomerDto>, ICustomerRepository
 {
-    public CustomerRepository(SqlConnection connection) : base(connection) { }
+    public CustomerRepository(SqlConnection connection, Func<SqlTransaction?> transaction) : base(connection, transaction) { }
 }

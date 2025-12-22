@@ -1,4 +1,5 @@
 using Library.DTO.Shared;
+using Library.Repositories;
 using Library.Repositories.Interfaces;
 
 namespace Library.Tests;
@@ -6,9 +7,13 @@ namespace Library.Tests;
 [TestFixture]
 internal class CountryRepositoryTests : RepositoryTestBase
 {
-    private readonly ICountryRepository _repository;
+    private ICountryRepository _repository = null!;
 
-    public CountryRepositoryTests() => _repository = _unitOfWork.CountryRepository;
+    [SetUp]
+    public void TestSetup()
+    {
+        _repository = _unitOfWork.CountryRepository;
+    }
 
     [Test]
     public void Insert_ShouldInsert()
@@ -64,7 +69,7 @@ internal class CountryRepositoryTests : RepositoryTestBase
     [Test]
     public void Update_ShouldNotUpdate()
     {
-        CountryDto country = _repository.GetById(2)!;
+        CountryDto country = _repository.GetById(1)!;
         country.Name = null!;
 
         // Act & Assert
@@ -75,8 +80,8 @@ internal class CountryRepositoryTests : RepositoryTestBase
     public void Delete_ShouldDelete()
     {
         // Act
-        _repository.Delete(3);
-        CountryDto? deletedCountry = _repository.GetById(3);
+        _repository.Delete(2);
+        CountryDto? deletedCountry = _repository.GetById(2);
 
         // Assert
         Assert.That(deletedCountry, Is.Null);
@@ -86,12 +91,12 @@ internal class CountryRepositoryTests : RepositoryTestBase
     public void GetById_ShouldReturnCountry_WhenFound()
     {
         // Act
-        CountryDto? country = _repository.GetById(1);
+        CountryDto? country = _repository.GetById(3);
 
         //todo: This condition will not work after update.
         // Assert
         Assert.That(country, Is.Not.Null);
-        Assert.That(country!.Name, Is.EqualTo("USA"));
+        Assert.That(country!.Name, Is.EqualTo("Armenia"));
     }
 
     [Test]
@@ -129,12 +134,55 @@ internal class CountryRepositoryTests : RepositoryTestBase
     [Test]
     public void Transaction_ShouldCommit()
     {
-      
+        // Arrange
+        CountryDto country = new()
+        {
+            Name = "TestCommitCountry",
+            Description = "Should be committed"
+        };
+
+        int id = _repository.Insert(country);
+
+        // Act
+        _unitOfWork.CommitTransaction();
+        _unitOfWork.Dispose();
+
+        // Assert (new UnitOfWork & connection)
+        using SqlConnection newConnection = new(ConfigurationManager.ConnectionString);
+        using UnitOfWork newUow = new(newConnection);
+        newUow.OpenConnection();
+
+        CountryDto? committedCountry =
+            newUow.CountryRepository.GetById(id);
+
+        Assert.That(committedCountry, Is.Not.Null);
+        Assert.That(committedCountry!.Name, Is.EqualTo("TestCommitCountry"));
     }
 
     [Test]
     public void Transaction_ShouldRollback()
     {
+        // Arrange
+        CountryDto country = new()
+        {
+            Name = "TestRollbackCountry",
+            Description = "Should NOT be saved"
+        };
 
+        int id = _repository.Insert(country);
+
+        // Act
+        _unitOfWork.RollbackTransaction();
+        _unitOfWork.Dispose();
+
+        // Assert (new UnitOfWork & connection)
+        using SqlConnection newConnection = new(ConfigurationManager.ConnectionString);
+        using UnitOfWork newUow = new(newConnection);
+        newUow.OpenConnection();
+
+        CountryDto? rolledBackCountry =
+            newUow.CountryRepository.GetById(id);
+
+        Assert.That(rolledBackCountry, Is.Null);
     }
 }
